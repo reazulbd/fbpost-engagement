@@ -1,0 +1,33 @@
+{
+  "project": "demo",
+  "character": {
+    "name": "Demo",
+    "height": 112,
+    "headRatio": 0.38,
+    "headWidth": 0.98,
+    "headDepth": 0.92,
+    "cheeks": 0.08,
+    "legRatio": 0.5,
+    "armRatio": 0.62,
+    "shoulderWidth": 25,
+    "waistWidth": 24,
+    "limbThickness": 3.7,
+    "skin": "#c98d62",
+    "hair": "#2a1c17",
+    "hairStyle": "short",
+    "eyeSize": 0.2,
+    "eyeSpacing": 0.38,
+    "iris": "#4a2c1a",
+    "shirt": "#e8a020",
+    "shirtStripe": "",
+    "shirtLength": 0,
+    "sleeve": 0.42,
+    "pants": "#2f5d8a",
+    "pantsLength": 0.86,
+    "shoes": "#f3efe6"
+  },
+  "product": { "name": "Demo gadget", "body": "#f26a1b", "base": "#22262b", "metal": "#eef1f3" },
+  "text": ["আমার *গল্প", "নতুন *পণ্য"],
+  "files": ["public/logo.png"],
+  "guesses": ["Everything: this is the demo design, not made from a reference"]
+}

@@ -1,0 +1,13 @@
+node_modules/
+stills/
+sheet/
+sheet_*.jpg
+compare.jpg
+refs_clip.jpg
+check_*.jpg
+preview.mp4
+raw.mp4
+mix.wav
+voice16.wav
+voice48.wav
+__pycache__/

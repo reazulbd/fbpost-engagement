@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: product-ad-with-photo
+expected_outcome: |
+  Asks for the missing photo or studies it if present, invents nothing, stops at the design sheet for approval.
