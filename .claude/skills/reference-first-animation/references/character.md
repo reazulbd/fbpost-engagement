@@ -1,37 +1,50 @@
 # Characters: from reference to rig
 
+Contents: order of work · detail list · keys in `design.json` · the ready cast · several characters · the rig · when it looks wrong
+
 ## Order of work
-1. **Outline first.** Put the numbers in `design.json`, run `npm run sheet character`, compare the outline. Do not touch details while the outline is wrong.
-2. **Face.** Eye size, eye spacing and the distance between eyes and mouth make 90 % of the likeness.
-3. **Hair, clothes, accessories.** Hair outline matters more than strands.
-4. **Expressions and poses.** `npm run sheet face`, `npm run sheet pose`: the character must stay recognisable in all of them.
+1. **Outline first.** Put the numbers in `design.json`, run `npm run sheet <id>`, compare the outline. Do not touch details while the outline is wrong.
+2. **Face.** Eye size, brow, nose width, jaw and chin make the likeness.
+3. **Hair, clothes, belongings.** The outline of the hair matters more than its strands.
+4. **Expressions and poses.** `npm run sheet faces <id>`, `npm run sheet poses <id>`: recognisable in all of them.
 
-## What `design.json` controls
-| Key | Meaning, and how to measure it |
+## Detail list (go through it for every person)
+- **Face**: is it likeable at first sight? Then: age visible in wrinkles, cheeks and posture? brows, lashes, lips, ears there? Skin colour picked, not default?
+- **Hair**: hairline, parting, some grey after 45, beard and moustache as their own shapes.
+- **Clothes**: pattern (check, stripe, dots, flowers, knit), collar, buttons, pocket, border, folds, hem. Nothing below pokes through.
+- **Hands and feet**: nails, sandals or shoes that suit the job.
+- **One or two things that tell who it is**: a pencil behind the ear, an umbrella, a lantern. Not five.
+- **Different from the others**: height, weight, outline and main colour. In the lineup everybody must be recognisable as a black shape.
+
+## What `design.json` controls (`cast.<id>`)
+Colours are hex. Numbers around 1 are factors, 1 = average.
+| Key | Meaning |
 |---|---|
-| `height` | cm. Child cartoon 100-115, adult 150-175. The table in the set is 45 cm high |
-| `headRatio` | head height / whole height, without hair. Toy-like 0.38, child 0.3, adult 0.17 to 0.2 |
-| `headWidth`, `headDepth` | compared with head height |
-| `cheeks` | 0 egg, 0.08 soft, 0.2 chubby |
-| `legRatio` | legs / body below the head |
-| `armRatio` | arm / body below the head |
-| `shoulderWidth`, `waistWidth`, `limbThickness` | cm; `limbThickness` is a radius |
-| `eyeSize`, `eyeSpacing` | compared with half the head height / half the head width |
-| `sleeve` | 0 none, 0.42 short, 0.95 long |
-| `pantsLength` | 0.35 shorts, 0.86 to 0.95 long |
-| `shirtLength` | 0 shirt, 0.3 frock, 0.4 to 0.5 panjabi or kameez, 0.7 down to the ankles |
-| `shirtStripe` | second colour, '' for none |
-| `hairStyle` | `short`, `bob`, `bun`, `pigtails`, `none` |
+| `name`, `role`, `about` | text only, may change at any time (`tools/rename.py`). The id never changes |
+| `sex` `m`/`f`, `age`, `height` cm | age also decides neck and figure |
+| `headRatio` | head height / whole height without hair: adult .19-.21, child of 10 .25, of 7 .265, realistic adult .165, toy-like .3 and more |
+| `legRatio`, `stoop` | legs / height (.465; children .43), bent back in degrees |
+| `build` | `shoulders`, `chest`, `hips`, `limbs` around 1; `belly` -0.2 to 1 |
+| `skin` | base colour; blush, stubble shadow and lips are added |
+| `face` | `cute` 0-1 (default 1): 1 = round soft storybook face with big shining eyes, 0 = bony and realistic. People call a low value rough; go below .7 only when the reference asks for it. `width` .72-.84, `jaw`, `chin`, `nose`, `noseWidth`, `lips`, `brow`, `eyes` around 1; `cheeks` -.15 to .7; `eyeTilt`, `wideEyes`, `blush`, `wrinkles` 0-1; `iris`, `lipColor` |
+| `hair` | `style`: `short side spiky curly long bun braid twobraids bald none`; `color`, `grey` 0-1, `tie` |
+| `beard` | `style`: `none stubble short goatee long`; `moustache`: `none thin thick walrus curled`; `color`, `grey` |
+| `wear.kind` | `shirt vest jersey sweater uniform coat panjabi robe kameez frock saree none` |
+| `wear.top`, `bottom`, `pants`, `hem`, `sleeveCloth` | cloth: `{kind, color, second, third, size}`; kind = `plain check stripe dots floral border knit denim`, size in cm |
+| `wear.legs` | `pants salwar shorts lungi skirt none` (`skirt` = the lower part of a saree) |
+| `wear.sleeve` | 0 none, .42 short, .62 elbow, .95 long |
+| `wear.feet`, `feetColor` | `sandals shoes bare` |
+| `wear` more | `trim` buttons, `piping`, `embroidery`, `collar`, `tie`, `inner`, `sash`, `number`, `bangles` |
+| `extras` | list of `{kind, color or cloth, side}`: `gamcha orna aanchal hood hijab muffler turban cap mathal glasses earrings nosepin tip necklace strapbag backpack pencil stethoscope` |
+| `holds` | `{L, R}`: `lantern lathi cane umbrella torch ektara basket jug handsaw ball` |
 
-These are a start, not a fence. When the reference has a beard, glasses, hijab, turban, tail, horns or a square head, model it in `src/character.ts` with the shapes from `kit3d.ts` and hang it on the right part, and put its colours in `design.json`:
-- `head`: hats, glasses, hijab, beard, ears. `surf(x, y)` gives the depth of the skin, so things sit on the face.
-- `chest`: badge, scarf, bag, logo on the shirt (a small plane with the person's image, slightly in front of the cloth).
-- `handR`, `handL`: things being held. Add them as children and they follow the hand.
+Not in the list? Model it: headwear on `head` (`surf(x, y)` in `head.ts` gives the depth of the skin), cloth around the body with `wrap()`, new things to hold in `src/props.ts`. Put its colours in `design.json`. An object with a face keeps the rig and gets another head. Four-legged walking has to be written.
 
-An animal or an object with a face keeps the same rig: change the head geometry, ears, tail and colours. Four-legged walking is not in the template and has to be written.
+## The ready cast
+Ten original people for Bengali village and town stories: `rahim` carpenter, `jomila` storyteller, `tota` fisherman, `shiuli` student, `bablu` boy, `moti` teacher, `gofur` night guard, `bhoba` baul singer, `nuri` little girl, `salma` doctor. They are a start, not an answer to a reference: when the person has a reference, make a new block for it. For a new random person, change at least age, build, face, hair, clothes and belongings, so nobody becomes a recoloured copy. Remove people the film does not need from `cast`.
 
-## Two or more characters
-Give each a block in `design.json` (`character`, `friend`), one `buildCharacter()` each, their own `ACT` and `SPEAK`, and a different `seed` in `alive()` so they do not blink together. Make outlines and colours clearly different, unless the references say otherwise. Add the second one to `SHOTS` in `src/Sheet.tsx` at the end of the list, then run the full `npm run sheet` (the part names `character`, `face`, `pose`, `product` count positions in that list).
+## Several characters in one film
+Each is a block in `cast`; put them in `actors` of a scene with their own `act` and `speak`. Blinking is already offset. Give each about 90 cm of floor. Check the lineup before the scenes.
 
 ## The rig
 `character.pose(pose)` sets everything. Fields (degrees and cm):
@@ -48,4 +61,6 @@ The rule for a new pose: arms never mirror each other exactly, weight sits on on
 - **Doll in the wind**: too many keys. One clear pose per idea, hold it.
 - **Feet slide**: the character moves at another speed than the `speed` given to `walk()`.
 - **Arm through the body**: raise `sideways` a little or lower `twist`.
-- **Skin looks grey or orange in the film but fine on the sheet**: that is the film's light. Change `DAY` in `src/engine.ts`, never the skin colour.
+- **Skin looks grey or orange in the film but fine on the sheet**: that is the film's light. Change the look (`MOON`, `DUSK`, `DAY`) in `src/engine.ts`, never the skin colour.
+- **A held thing cuts through the face or body**: poses are made for free hands. `guard`, `lean` and `sing` suit sticks, lanterns, umbrellas and instruments; otherwise leave `holds` empty in that scene's design or write a pose.
+- **Cloth below shows through cloth above**: raise the `slack` of the upper one in `character.ts`, not the colour.

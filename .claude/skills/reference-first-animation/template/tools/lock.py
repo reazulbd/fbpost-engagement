@@ -2,20 +2,21 @@
 python3 tools/lock.py status             what is locked, and what differs from it now
 python3 tools/lock.py approve "words"    lock the design as it is; "words" = what the person actually said when approving
 python3 tools/lock.py check              exit 1 if anything differs from the approved design (npm run render does this first)
-Locked: every value in design.json, the character and product models, the shop details, and all files listed in design.json."""
+Locked: every value in design.json, the character and product models, the shop details, and all files listed in design.json.
+Not locked: a character's name, role and description, so tools/rename.py works at any time. The look stays locked."""
 import sys,json,hashlib,os,datetime,re
-L='design.lock.json';CODE=['src/character.ts','src/product.ts','src/config.ts']
+L='design.lock.json';CODE=['src/character.ts','src/head.ts','src/hair.ts','src/cloth.ts','src/props.ts','src/product.ts','src/config.ts'];FREE=re.compile(r'cast\.[^.]+\.(name|role|about)$')
 def flat(o,k=''):
     if isinstance(o,dict):return {a:b for x in o for a,b in flat(o[x],f'{k}.{x}' if k else x).items()}
     if isinstance(o,list):return {k+'[]':json.dumps(o,ensure_ascii=False)}
     return {k:o}
 def now():
-    d=json.load(open('design.json',encoding='utf-8'));v=flat(d)
+    d=json.load(open('design.json',encoding='utf-8'));v={k:x for k,x in flat(d).items() if not FREE.match(k)}
     for f in CODE+d.get('files',[]):v['file '+f]=hashlib.sha256(open(f,'rb').read()).hexdigest()[:16] if os.path.exists(f) else 'MISSING'
     return v
 def used_text():
     """titles in the film that are not in design.json"""
-    s=open('src/timeline.ts',encoding='utf-8').read();ok=set(json.load(open('design.json',encoding='utf-8')).get('text',[]));return [t for t in re.findall(r"\bs: '([^']+)'",s) if t not in ok]
+    s=open('src/timeline.ts',encoding='utf-8').read();ok=set(json.load(open('design.json',encoding='utf-8')).get('text',[]));return [t for t in re.findall(r"\bs: '([^']+)'",s) if t not in ok and re.sub(r'\{\w+\}|[\s*,.|&-]','',t)]
 cmd=sys.argv[1] if len(sys.argv)>1 else 'status';n=now();old=json.load(open(L,encoding='utf-8')) if os.path.exists(L) else None
 def diff():return [(k,old['values'].get(k,'(new)'),n.get(k,'(gone)')) for k in sorted(set(n)|set(old['values'])) if old['values'].get(k)!=n.get(k)]
 if cmd=='approve':

@@ -1,23 +1,27 @@
-// The design sheet: every view and every emotion on a plain background. This is what the person approves.
+// The design sheet: everybody from all sides, faces, emotions, poses, the whole cast and the places. This is what the person approves.
+// Which part is drawn comes from tools/run.mjs: npm run sheet -- cast | <id> | faces <id> | poses <id> | lineup | sets | product
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFrame } from 'remotion';
 import * as THREE from 'three';
-import { World, stage } from './Film';
-import { FY } from './room';
-import { FACES, POSES, REST, act } from './acting';
-const VIEWS: [string, number, number][] = [['front', 0, 3], ['three-quarter', 35, 5], ['side', 90, 3], ['back', 180, 3]], faces = Object.keys(FACES) as (keyof typeof FACES)[], poses = Object.keys(POSES).filter((k) => k !== 'stand') as (keyof typeof POSES)[];
-type Shot = { name: string; who: 'character' | 'product'; az: number; el: number; face?: keyof typeof FACES; pose?: keyof typeof POSES };
-export const SHOTS: Shot[] = [
-  ...VIEWS.map(([n, az, el]) => ({ name: `character ${n}`, who: 'character' as const, az, el })),
-  ...faces.map((face) => ({ name: `face ${face}`, who: 'character' as const, az: 12, el: 2, face })),
-  ...poses.map((pose) => ({ name: `pose ${pose}`, who: 'character' as const, az: 12, el: 3, pose })),
-  ...VIEWS.map(([n, az, el]) => ({ name: `product ${n}`, who: 'product' as const, az, el })), { name: 'product top', who: 'product', az: 20, el: 55 },
-];
-const plain = new THREE.Color('#dfe3e6'), paint = (i: number) => { const s = stage(), q = SHOTS[i], c = q.who === 'character'; s.room.g.visible = s.foot.visible = s.shade.visible = false; s.scene.background = plain; s.hero.root.visible = c; s.product.root.visible = !c; s.bloom.enabled = false;
-  // neutral light, so a colour on the sheet can be compared with the hex in design.json
-  s.sun.color.set('#ffffff'); s.sun.intensity = 1.9; s.sky.color.set('#ffffff'); s.sky.groundColor.set('#ffffff'); s.sky.intensity = 0.9; s.fill.color.set('#ffffff'); s.fill.intensity = 0.4; s.scene.environmentIntensity = 0.3; s.renderer.toneMapping = THREE.LinearToneMapping; s.renderer.toneMappingExposure = 1;
-  if (c) { const h = s.hero.height; s.hero.root.position.set(0, FY, 0); s.hero.root.rotation.y = 0; s.hero.pose(q.face || q.pose ? act([{ t: 0, pose: q.pose ?? 'stand', face: q.face ?? 'neutral' }], 1) : REST); if (q.face) s.aim([0, q.az, q.el, h * 1.15, 0, FY + s.hero.headY, 0, 0, 0]); else s.aim([0, q.az, q.el, h * 2.7, 0, FY + h * 0.52, 0, 0, 0]); s.light(0, FY + h / 2, 0, h); }
-  else { const b = new THREE.Box3().setFromObject(s.product.root), m = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length(); s.aim([0, q.az, q.el, r * 2.7, m.x, m.y, m.z, 0, 0]); s.light(m.x, m.y, m.z, r); }
-  s.render(); };
-export const Sheet: React.FC = () => { const i = useCurrentFrame(), [done, setDone] = useState(false), [hold] = useState(() => delayRender('sheet', { timeoutInMilliseconds: 240000 })); useEffect(() => { if (done) continueRender(hold); }, [done]);
-  return <AbsoluteFill><World t={i} paint={paint} onDone={() => setDone(true)} /><div style={{ position: 'absolute', left: 30, top: 24, font: '600 44px sans-serif', color: '#333' }}>{SHOTS[i].name}</div></AbsoluteFill>; };
+import { World, stage, loadAll } from './Film';
+import { CAST, nameOf } from './design';
+import { FACES, POSES, act } from './acting';
+import { DAY, DUSK, MOON, STUDIO } from './engine';
+import { W } from './config';
+type Shot = { label: string; draw: () => void };
+const part: string = (getInputProps() as any).part ?? 'cast', who: string = (getInputProps() as any).who ?? Object.keys(CAST)[0], ids = Object.keys(CAST);
+const still = (id: string, x: number, z: number, y: number, ry: number, pose: any, face: any) => { const a = stage().actor(id); a.root.visible = true; a.root.position.set(x, y, z); a.root.rotation.y = ry; a.pose(act([{ t: 0, pose, face }], 1)); a.root.updateMatrixWorld(true); a.pose(act([{ t: 0, pose, face }], 1)); for (const h of Object.values(a.held) as any[]) if (h.light) h.light.visible = part === 'sets'; return a; };
+const natural = (id: string) => (id === 'gofur' ? 'guard' : id === 'bhoba' ? 'sing' : id === 'moti' ? 'lean' : 'stand') as keyof typeof POSES;
+const studio = (id: string, az: number, close: boolean, pose: any, face: any): Shot['draw'] => () => { const s = stage(); s.clear(); s.setLook(STUDIO); const a = still(id, 0, 0, 0, 0, pose, face), h = a.height; if (close) s.aim([0, az, 2, a.headH * 5.2, 0, a.headY - a.headH * 0.12, 0, 0, 0]); else s.aim([0, az, 3, h * 2.35, 0, h * 0.52, 0, 0, 0]); s.light(0, h / 2, 0, h * 0.95); s.render(); };
+const views = (id: string): Shot[] => [['সামনে', 0], ['পাশ থেকে', 38], ['পাশ', 90], ['পেছন', 180]].map(([n, az]) => ({ label: `${nameOf(id)} · ${n}`, draw: studio(id, az as number, false, natural(id), 'neutral') }));
+const place = (set: 'river' | 'yard' | 'bazar' | 'room', look: any, cam: number[], people: [string, number, number, number, any, any][], t = 1.3) => () => { const s = stage(); s.clear(); s.setLook(look); const p = s.place(set); for (const [id, x, z, ry, pose, face] of people) still(id, x, z, p.floor, ry, pose, face); p.tick(t); s.aim([0, ...cam]); s.light(cam[3], 60, cam[5], cam[2] * 0.75); s.render(); };
+const lineup = () => { const s = stage(); s.clear(); s.setLook(STUDIO); const order = [...ids].sort((a, b) => CAST[b].height - CAST[a].height), back = order.slice(0, 5), front = order.slice(5); back.forEach((id, i) => still(id, (i - 2) * 108 - 27, -70, 0, (2 - i) * 0.09, natural(id), 'neutral')); front.forEach((id, i) => still(id, (i - 2) * 96 + 24, 60, 0, (2 - i) * 0.09, natural(id), 'happy')); s.aim([0, 0, 7, W > 1500 ? 570 : 1050, 0, 84, 0, 0, 0]); s.light(0, 80, 0, 300); s.render(); };
+export const SHOTS: Shot[] = part === 'cast' ? ids.flatMap((id) => [{ label: nameOf(id), draw: studio(id, 24, false, natural(id), 'neutral') }, { label: `${nameOf(id)} · মুখ`, draw: studio(id, 24, true, natural(id), 'neutral') }])
+  : part === 'faces' ? (Object.keys(FACES) as any[]).map((f) => ({ label: f, draw: studio(who, 14, true, 'stand', f) })) : part === 'poses' ? (Object.keys(POSES) as any[]).map((p) => ({ label: p, draw: studio(who, 18, false, p, 'neutral') })) : part === 'lineup' ? [{ label: '', draw: lineup }]
+  : part === 'sets' ? [{ label: '', draw: place('river', MOON, [18, 4, 900, 40, 150, 0, 0, 1.2], [['tota', 168, 0, -0.9, 'stand', 'neutral'], ['nuri', 64, 14, 0.5, 'stand', 'neutral']]) }, { label: '', draw: place('yard', MOON, [10, 5, 800, -60, 150, -120, 0, 2], [['gofur', 60, 20, -0.3, 'guard', 'worried'], ['jomila', -110, -30, 0.7, 'stand', 'neutral']]) }, { label: '', draw: place('bazar', DUSK, [-8, 4, 640, 5, 118, -90, 0, 2], [['moti', -75, -40, 0.3, 'lean', 'neutral'], ['shiuli', 25, -40, -0.4, 'stand', 'happy'], ['bablu', 95, 70, -0.5, 'stand', 'happy']]) }]
+  : part === 'product' ? [0, 35, 90, 180].map((az) => ({ label: `product ${az}`, draw: () => { const s = stage(); s.clear(); s.setLook(STUDIO); const p = s.product().root; p.visible = true; p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); const b = new THREE.Box3().setFromObject(p), m = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length(); s.aim([0, az, 3, r * 2.7, m.x, m.y, m.z, 0, 0]); s.light(m.x, m.y, m.z, r); s.render(); } })) : views(part);
+void DAY;
+export const Sheet: React.FC = () => { const i = useCurrentFrame(), [ready, setReady] = useState(false), [done, setDone] = useState(false), [hold] = useState(() => delayRender('sheet', { timeoutInMilliseconds: 600000 })); useEffect(() => { loadAll().then(() => setReady(true)); }, []); useEffect(() => { if (done) continueRender(hold); }, [done]); if (!ready) return null;
+  return <AbsoluteFill><World t={i} paint={(k) => SHOTS[k].draw()} onDone={() => setDone(true)} />{part === 'lineup' ? <Names /> : <div style={{ position: 'absolute', left: 34, top: 26, font: '800 52px Ad', color: '#2b2f33' }}>{SHOTS[i].label}</div>}</AbsoluteFill>; };
+const Names: React.FC = () => <>{ids.map((id) => { const s = stage(), a = s.actor(id), [x, y] = s.toScreen(new THREE.Vector3(a.root.position.x, -7, a.root.position.z + 10)), back = a.root.position.z < 0; return back ? <Tag key={id} x={s.toScreen(new THREE.Vector3(a.root.position.x, a.height + 16, a.root.position.z))[0]} y={s.toScreen(new THREE.Vector3(a.root.position.x, a.height + (id === 'gofur' ? 16 : 14), a.root.position.z))[1]} n={nameOf(id)} /> : <Tag key={id} x={x} y={y + 16} n={nameOf(id)} />; })}</>;
+const Tag: React.FC<{ x: number; y: number; n: string }> = ({ x, y, n }) => <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', font: '800 27px Ad', color: '#fff', background: '#2b2f33', borderRadius: 30, padding: '5px 18px 0', whiteSpace: 'nowrap' }}>{n}</div>;

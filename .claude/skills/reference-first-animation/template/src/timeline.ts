@@ -1,34 +1,21 @@
 // The film as data. Times are seconds from the start; with a voiceover, take them from words.json.
-import { Key } from './acting';
-export const SCENES = { enter: 0, drop: 3, close: 5.6, end: 7.8 };
-export type Scene = keyof typeof SCENES;
-export const END = 11;
-
-// Camera: [time, azimuth, elevation, distance, target x, y, z, picture shift down (px), blur]. One smooth move per scene.
-// Table top is y = 0, floor is y = -45. A 110 cm character fills the picture at about 260.
-export const CAMERA: Record<Scene, number[][]> = {
-  enter: [[0, -14, 5, 430, 70, 14, 30, 60, 5], [3, -4, 5, 380, 52, 10, 20, 60, 5]],
-  drop: [[3, 4, 6, 330, 44, 6, 20, 70, 5], [5.6, 8, 6, 300, 44, 8, 20, 70, 5]],
-  close: [[5.6, 14, 1, 150, 84, 40, 30, 40, 8], [7.8, 6, 1, 135, 84, 42, 30, 40, 8]],
-  end: [[7.8, 18, 9, 92, 0, 7, 0, 60, 10], [11, -6, 9, 78, 0, 7, 0, 50, 10]],
-};
-
-// Acting. `x` is where the walk starts and ends; after that the keys take over.
-export const WALK = { from: 180, to: 84, z: 30, t0: 0, speed: 58 };
-export const ACT: Key[] = [
-  { t: 0, pose: 'stand', face: 'neutral' },
-  { t: 2.5, pose: 'think', face: 'thinking' },
-  { t: 3.3, pose: 'shock', face: 'surprised', d: 0.35 },
-  { t: 4.5, pose: 'cheer', face: 'happy' },
-  { t: 5.6, pose: 'explain', face: 'happy' },
-  { t: 6.8, pose: 'explain', face: 'laugh' },
+import { Key, } from './acting';
+import { CAST } from './design';
+type Id = keyof typeof CAST;
+/** x, z = place on the floor, turn = degrees (0 looks at +z, 90 looks to the right), walk = [to x, to z, start time, cm per second] */
+export type Actor = { who: Id; x: number; z: number; turn: number; act: Key[]; walk?: [number, number, number, number]; speak?: number[][]; sit?: boolean };
+export type SceneRow = { id: string; from: number; set: 'river' | 'yard' | 'bazar' | 'room'; look: 'moon' | 'dusk' | 'day'; cam: number[][]; light?: number[]; actors?: Actor[]; product?: boolean };
+export const END = 14;
+// cam: [time, azimuth, elevation, distance, target x, y, z, picture shift down (px), blur]. One slow move per scene.
+export const SCENES: SceneRow[] = [
+  { id: 'river', from: 0, set: 'river', look: 'moon', cam: [[0, 20, 6, 1250, 20, 190, 0, 0, 1], [3.6, 12, 6, 920, 70, 130, 0, 0, 1.2]], actors: [{ who: 'tota', x: 172, z: 0, turn: -70, act: [{ t: 0, pose: 'stand', face: 'neutral' }] }, { who: 'nuri', x: 60, z: 14, turn: 30, act: [{ t: 0, pose: 'stand', face: 'neutral' }] }] },
+  { id: 'yard', from: 3.6, set: 'yard', look: 'moon', cam: [[3.6, 6, 7, 700, 20, 115, -60, 0, 2], [8, 2, 5, 540, 20, 105, 0, 0, 2.5]], actors: [{ who: 'gofur', x: 10, z: -190, turn: 4, walk: [30, 60, 3.6, 78], act: [{ t: 3.6, pose: 'guard', face: 'neutral' }, { t: 7.1, pose: 'guardShock', face: 'surprised', d: 0.35 }] }] },
+  { id: 'close', from: 8, set: 'yard', look: 'moon', cam: [[8, 16, 1, 175, 32, 150, 60, 40, 5], [10.6, 8, 1, 150, 30, 151, 60, 40, 5]], actors: [{ who: 'gofur', x: 30, z: 60, turn: 4, speak: [[8.4, 10.4]], act: [{ t: 8, pose: 'guardShock', face: 'surprised' }, { t: 9, pose: 'guard', face: 'worried' }] }] },
+  { id: 'bazar', from: 10.6, set: 'bazar', look: 'dusk', cam: [[10.6, -10, 5, 700, 0, 120, -60, 0, 2], [14, 0, 5, 620, 4, 115, -50, 0, 2]], actors: [{ who: 'shiuli', x: 6, z: -20, turn: -30, act: [{ t: 10.6, pose: 'explain', face: 'happy' }] }, { who: 'moti', x: -88, z: -30, turn: 25, act: [{ t: 10.6, pose: 'lean', face: 'neutral' }] }, { who: 'bablu', x: 330, z: 40, turn: -80, walk: [92, 30, 10.6, 130], act: [{ t: 10.6, pose: 'stand', face: 'happy' }, { t: 12.6, pose: 'cheer', face: 'laugh' }] }] },
 ];
-export const SPEAK: number[][] = [[5.6, 7.8]]; // [from, to] when the character is the one talking
-
-// Titles: s = words (* = highlighted), a / b = on / off, at = when each word is spoken, y = px at 1350 high, z = size
+// Titles: s = words (* = highlighted), a / b = on / off, at = when each word is spoken, y = px at 1350 high, z = size. `{id}` becomes the character's name
 export type Title = { s: string; a: number; b: number; y: number; z: number; at?: number[]; red?: boolean };
 export const TITLES: Title[] = [
-  { s: 'আমার *গল্প', a: 0.4, b: 2.8, y: 60, z: 120 },
-  { s: 'নতুন *পণ্য', a: 8.2, b: 99, y: 60, z: 120 },
+  { s: '*{tota}', a: 1.2, b: 3.4, y: 1040, z: 64 }, { s: '*{gofur}', a: 5, b: 7.8, y: 1040, z: 64 }, { s: '*{shiuli}, *{moti}', a: 11, b: 13.8, y: 1040, z: 60 },
 ];
-export const ORDER = { logo: 8.6, button: 9.2, contact: 9.6 };
+export const ORDER = { from: 1e9, logo: 0, button: 0, contact: 0 }; // order screen of an ad: set `from` to when it starts

@@ -17,12 +17,16 @@ export const POSES = {
   shock: { armL: [30, 42, 0, 88, 0, -0.05], armR: [30, 42, 0, 88, 0, -0.05], lean: -9, bodyY: -1.5, headPitch: -4 },
   slump: { lean: 13, headPitch: 17, armL: [14, 5, 0, 8, 0, 0.1], armR: [14, 5, 0, 8, 0, 0.1], stretch: 0.97, bodyY: -1 },
   hips: { armL: [-14, 48, 74, 96, 0, 0.8], armR: [-14, 48, 74, 96, 0, 0.8], lean: -3 },
+  guard: { armL: [24, 26, 0, 40, 0, 0.8], armR: [4, 4, -20, 84, 0, 0.8] },
+  guardShock: { armL: [58, 34, 0, 62, 0, 0.8], armR: [14, 6, -20, 92, 0, 0.8], lean: -8, bodyY: -2, headPitch: -3 },
+  sing: { armR: [6, 40, 12, 96, 0, 0.8], armL: [30, 78, -70, 88, 0, -0.05], headPitch: -8, headTilt: 7, sway: 2 },
+  lean: { armR: [14, 14, 0, 14, 0, 0.8], armL: [6, 12, 0, 16, 0, 0.3], sway: -1.5 },
   hold: { armL: [36, 8, 22, 74, 0, 0.35], armR: [36, 8, 22, 74, 0, 0.35] },
   explain: { armL: [34, 26, -25, 72, -10, 0], armR: [30, 20, -10, 60, 0, 0.1], headTilt: 4 },
 } satisfies Record<string, Part>;
 /** face only */
 export const FACES = {
-  neutral: { smile: 0.1 },
+  neutral: { smile: 0.6 },
   happy: { smile: 0.95, open: 0.32, brow: 0.35, squint: 0.35 },
   laugh: { smile: 1, open: 0.8, brow: 0.5, lidL: 0.95, lidR: 0.95, squint: 0.7 },
   sad: { smile: -0.8, brow: 0.05, browTilt: -0.85, lidL: 0.32, lidR: 0.32, gazeY: -0.45 },

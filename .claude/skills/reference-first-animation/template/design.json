@@ -1,33 +1,756 @@
 {
-  "project": "demo",
-  "character": {
-    "name": "Demo",
-    "height": 112,
-    "headRatio": 0.38,
-    "headWidth": 0.98,
-    "headDepth": 0.92,
-    "cheeks": 0.08,
-    "legRatio": 0.5,
-    "armRatio": 0.62,
-    "shoulderWidth": 25,
-    "waistWidth": 24,
-    "limbThickness": 3.7,
-    "skin": "#c98d62",
-    "hair": "#2a1c17",
-    "hairStyle": "short",
-    "eyeSize": 0.2,
-    "eyeSpacing": 0.38,
-    "iris": "#4a2c1a",
-    "shirt": "#e8a020",
-    "shirtStripe": "",
-    "shirtLength": 0,
-    "sleeve": 0.42,
-    "pants": "#2f5d8a",
-    "pantsLength": 0.86,
-    "shoes": "#f3efe6"
+ "project": "demo",
+ "look": {
+  "outline": 0
+ },
+ "cast": {
+  "rahim": {
+   "name": "রহিম মিস্ত্রি",
+   "role": "কাঠমিস্ত্রি",
+   "about": "হাসিখুশি, কথা কম, কাজ বেশি",
+   "sex": "m",
+   "age": 46,
+   "height": 168,
+   "headRatio": 0.194,
+   "build": {
+    "shoulders": 1.06,
+    "chest": 1.05,
+    "belly": 0.35,
+    "limbs": 1.1
+   },
+   "skin": "#9a6542",
+   "face": {
+    "width": 0.78,
+    "jaw": 1.08,
+    "nose": 1.1,
+    "noseWidth": 1.15,
+    "cheeks": 0.1,
+    "wrinkles": 0.42,
+    "brow": 1.2,
+    "lips": 1.05,
+    "lipColor": "#8a4f42"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#1a1310",
+    "grey": 0.18
+   },
+   "beard": {
+    "style": "stubble",
+    "moustache": "thin"
+   },
+   "wear": {
+    "kind": "shirt",
+    "top": {
+     "kind": "check",
+     "color": "#3f7a72",
+     "second": "#e9dfc4",
+     "third": "#1f3f46",
+     "size": 11
+    },
+    "sleeve": 0.44,
+    "legs": "lungi",
+    "bottom": {
+     "kind": "check",
+     "color": "#5b2f56",
+     "second": "#d8b3c9",
+     "third": "#2a1a36",
+     "size": 18
+    },
+    "feet": "sandals",
+    "feetColor": "#4a2f1c"
+   },
+   "extras": [
+    {
+     "kind": "pencil"
+    }
+   ],
+   "holds": {
+    "R": "handsaw"
+   }
   },
-  "product": { "name": "Demo gadget", "body": "#f26a1b", "base": "#22262b", "metal": "#eef1f3" },
-  "text": ["আমার *গল্প", "নতুন *পণ্য"],
-  "files": ["public/logo.png"],
-  "guesses": ["Everything: this is the demo design, not made from a reference"]
+  "jomila": {
+   "name": "জমিলা খালা",
+   "role": "গ্রামের গল্পকথক",
+   "about": "সব জানে, সবাইকে বকে, সবাইকে ভালোবাসে",
+   "sex": "f",
+   "age": 60,
+   "height": 152,
+   "headRatio": 0.209,
+   "stoop": 8,
+   "build": {
+    "shoulders": 0.88,
+    "chest": 1.02,
+    "belly": 0.55,
+    "hips": 1.1,
+    "limbs": 0.98
+   },
+   "skin": "#a8734e",
+   "face": {
+    "width": 0.8,
+    "jaw": 0.98,
+    "nose": 1,
+    "noseWidth": 1.1,
+    "cheeks": 0.35,
+    "wrinkles": 0.85,
+    "brow": 0.85,
+    "eyes": 0.96,
+    "lips": 0.85,
+    "lipColor": "#96463e"
+   },
+   "hair": {
+    "style": "bun",
+    "color": "#2a2220",
+    "grey": 0.62
+   },
+   "wear": {
+    "kind": "saree",
+    "top": {
+     "kind": "plain",
+     "color": "#8e2430"
+    },
+    "sleeve": 0.36,
+    "legs": "skirt",
+    "bottom": {
+     "kind": "dots",
+     "color": "#e9dcc0",
+     "second": "#b5383a",
+     "size": 16
+    },
+    "hem": {
+     "kind": "stripe",
+     "color": "#a32330",
+     "second": "#e6b84a",
+     "size": 7
+    },
+    "bangles": "#b5202c",
+    "feet": "sandals",
+    "feetColor": "#5a2c20"
+   },
+   "extras": [
+    {
+     "kind": "aanchal",
+     "cloth": {
+      "kind": "dots",
+      "color": "#e9dcc0",
+      "second": "#b5383a",
+      "size": 16
+     },
+     "border": {
+      "kind": "stripe",
+      "color": "#a32330",
+      "second": "#e6b84a",
+      "size": 7
+     }
+    },
+    {
+     "kind": "hood",
+     "cloth": {
+      "kind": "dots",
+      "color": "#e9dcc0",
+      "second": "#b5383a",
+      "size": 16
+     },
+     "border": {
+      "kind": "stripe",
+      "color": "#a32330",
+      "second": "#e6b84a",
+      "size": 7
+     }
+    },
+    {
+     "kind": "glasses",
+     "color": "#4a3020"
+    },
+    {
+     "kind": "nosepin"
+    }
+   ]
+  },
+  "tota": {
+   "name": "তোতা জেলে",
+   "role": "জেলে",
+   "about": "নদীর সব ভূতের নাম মুখস্থ",
+   "sex": "m",
+   "age": 38,
+   "height": 165,
+   "headRatio": 0.192,
+   "build": {
+    "shoulders": 1.02,
+    "chest": 0.95,
+    "belly": -0.2,
+    "limbs": 0.98
+   },
+   "skin": "#6f4228",
+   "face": {
+    "width": 0.74,
+    "jaw": 0.92,
+    "chin": 1.2,
+    "nose": 1.05,
+    "noseWidth": 1.2,
+    "cheeks": -0.1,
+    "wrinkles": 0.45,
+    "brow": 1.05,
+    "lips": 1.2,
+    "lipColor": "#6d3a30"
+   },
+   "hair": {
+    "style": "curly",
+    "color": "#120d0b"
+   },
+   "beard": {
+    "style": "goatee",
+    "moustache": "thin"
+   },
+   "wear": {
+    "kind": "vest",
+    "top": {
+     "kind": "plain",
+     "color": "#4f6b3a"
+    },
+    "piping": "#2c3d22",
+    "sleeve": 0,
+    "legs": "lungi",
+    "bottom": {
+     "kind": "check",
+     "color": "#26476e",
+     "second": "#c9d6e2",
+     "third": "#122440",
+     "size": 17
+    },
+    "feet": "bare"
+   },
+   "extras": [
+    {
+     "kind": "mathal"
+    },
+    {
+     "kind": "gamcha",
+     "cloth": {
+      "kind": "check",
+      "color": "#c8642a",
+      "second": "#f4e3c0",
+      "third": "#7a2c18",
+      "size": 12
+     }
+    }
+   ],
+   "holds": {
+    "L": "basket"
+   }
+  },
+  "shiuli": {
+   "name": "শিউলি",
+   "role": "কলেজছাত্রী",
+   "about": "সাহসী, প্রশ্ন না করে থাকতে পারে না",
+   "sex": "f",
+   "age": 21,
+   "height": 158,
+   "headRatio": 0.203,
+   "build": {
+    "shoulders": 0.86,
+    "chest": 0.92,
+    "hips": 0.98,
+    "limbs": 0.84
+   },
+   "skin": "#b98360",
+   "face": {
+    "width": 0.755,
+    "jaw": 0.84,
+    "chin": 0.8,
+    "nose": 0.82,
+    "noseWidth": 0.85,
+    "cheeks": 0.18,
+    "eyes": 1.16,
+    "wideEyes": 1,
+    "eyeTilt": 0.25,
+    "brow": 0.9,
+    "lips": 1.15,
+    "lipColor": "#b5484c",
+    "blush": 0.6,
+    "wrinkles": 0
+   },
+   "hair": {
+    "style": "braid",
+    "color": "#17100e",
+    "tie": "#d8a020"
+   },
+   "wear": {
+    "kind": "kameez",
+    "top": {
+     "kind": "floral",
+     "color": "#1f7f80",
+     "second": "#f2c14e",
+     "third": "#f6efe0",
+     "size": 22
+    },
+    "embroidery": "#e0a93a",
+    "hem": {
+     "kind": "stripe",
+     "color": "#e0a93a",
+     "second": "#7a1f3a",
+     "size": 6
+    },
+    "sleeve": 0.62,
+    "legs": "salwar",
+    "bottom": {
+     "kind": "plain",
+     "color": "#f0e4cc"
+    },
+    "bangles": "#1f7f80",
+    "feet": "sandals",
+    "feetColor": "#8a5a2c"
+   },
+   "extras": [
+    {
+     "kind": "orna",
+     "cloth": {
+      "kind": "dots",
+      "color": "#c43a5e",
+      "second": "#ffe3b0",
+      "size": 18
+     },
+     "border": "#e0a93a"
+    },
+    {
+     "kind": "earrings"
+    },
+    {
+     "kind": "tip",
+     "color": "#7a1028"
+    }
+   ]
+  },
+  "bablu": {
+   "name": "বাবলু",
+   "role": "পাড়ার দুষ্টু ছেলে",
+   "about": "যেখানে গোলমাল, সেখানেই সে",
+   "sex": "m",
+   "age": 10,
+   "height": 126,
+   "headRatio": 0.251,
+   "legRatio": 0.44,
+   "build": {
+    "shoulders": 0.88,
+    "chest": 0.92,
+    "belly": 0.1,
+    "hips": 0.9,
+    "limbs": 0.92
+   },
+   "skin": "#8f5b3a",
+   "face": {
+    "width": 0.82,
+    "jaw": 0.92,
+    "chin": 0.65,
+    "nose": 0.72,
+    "noseWidth": 1,
+    "cheeks": 0.55,
+    "eyes": 1.25,
+    "wideEyes": 1,
+    "brow": 0.9,
+    "lips": 0.95,
+    "lipColor": "#9a5348",
+    "blush": 0.55,
+    "wrinkles": 0
+   },
+   "hair": {
+    "style": "spiky",
+    "color": "#16100e"
+   },
+   "wear": {
+    "kind": "jersey",
+    "top": {
+     "kind": "plain",
+     "color": "#d8432e",
+     "second": "#ffffff"
+    },
+    "number": "১০",
+    "sleeve": 0.42,
+    "legs": "shorts",
+    "bottom": {
+     "kind": "plain",
+     "color": "#223a66"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#223a66"
+    },
+    "feet": "bare"
+   },
+   "holds": {
+    "L": "ball"
+   }
+  },
+  "moti": {
+   "name": "মতি মাস্টার",
+   "role": "স্কুলশিক্ষক",
+   "about": "ছাতা ছাড়া ঘর থেকে বের হন না",
+   "sex": "m",
+   "age": 62,
+   "height": 173,
+   "headRatio": 0.19,
+   "stoop": 4,
+   "build": {
+    "shoulders": 0.95,
+    "chest": 0.93,
+    "belly": 0.2,
+    "limbs": 0.9
+   },
+   "skin": "#a5734f",
+   "face": {
+    "width": 0.73,
+    "jaw": 0.88,
+    "chin": 1.05,
+    "nose": 1.25,
+    "noseWidth": 0.95,
+    "cheeks": -0.15,
+    "wrinkles": 0.78,
+    "brow": 1,
+    "eyes": 0.95,
+    "lips": 0.78,
+    "lipColor": "#8d5147"
+   },
+   "hair": {
+    "style": "side",
+    "color": "#3a322e",
+    "grey": 0.8
+   },
+   "wear": {
+    "kind": "sweater",
+    "top": {
+     "kind": "knit",
+     "color": "#6d2a34"
+    },
+    "collar": "#efe9da",
+    "tie": "#1f3557",
+    "sleeve": 0.95,
+    "sleeveCloth": {
+     "kind": "plain",
+     "color": "#efe9da"
+    },
+    "legs": "pants",
+    "bottom": {
+     "kind": "plain",
+     "color": "#4b4a4c"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#4b4a4c"
+    },
+    "feet": "shoes",
+    "feetColor": "#3a2015"
+   },
+   "extras": [
+    {
+     "kind": "glasses",
+     "color": "#1d1a18"
+    }
+   ],
+   "holds": {
+    "R": "umbrella"
+   }
+  },
+  "gofur": {
+   "name": "গফুর চৌকিদার",
+   "role": "রাতের পাহারাদার",
+   "about": "গোঁফে ভয় দেখায়, আসলে নিজেই ভীতু",
+   "sex": "m",
+   "age": 52,
+   "height": 176,
+   "headRatio": 0.192,
+   "build": {
+    "shoulders": 1.14,
+    "chest": 1.14,
+    "belly": 0.95,
+    "hips": 1.06,
+    "limbs": 1.18
+   },
+   "skin": "#84553a",
+   "face": {
+    "width": 0.82,
+    "jaw": 1.16,
+    "chin": 1.1,
+    "nose": 1.2,
+    "noseWidth": 1.3,
+    "cheeks": 0.35,
+    "wrinkles": 0.55,
+    "brow": 1.5,
+    "lips": 1,
+    "lipColor": "#7d463b"
+   },
+   "hair": {
+    "style": "short",
+    "color": "#16110f",
+    "grey": 0.2
+   },
+   "beard": {
+    "style": "none",
+    "moustache": "curled",
+    "color": "#14100e",
+    "grey": 0.05
+   },
+   "wear": {
+    "kind": "uniform",
+    "top": {
+     "kind": "plain",
+     "color": "#8f7a4c"
+    },
+    "sleeve": 0.95,
+    "legs": "pants",
+    "bottom": {
+     "kind": "plain",
+     "color": "#7b683f"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#7b683f"
+    },
+    "feet": "shoes",
+    "feetColor": "#2a1a12"
+   },
+   "extras": [
+    {
+     "kind": "cap",
+     "color": "#4b2f28"
+    },
+    {
+     "kind": "muffler",
+     "cloth": {
+      "kind": "check",
+      "color": "#8e2a2a",
+      "second": "#e3cfa2",
+      "third": "#3a1414",
+      "size": 9
+     }
+    }
+   ],
+   "holds": {
+    "L": "lantern",
+    "R": "lathi"
+   }
+  },
+  "bhoba": {
+   "name": "ভবা বাউল",
+   "role": "বাউল গায়ক",
+   "about": "গানে গানে উত্তর দেয়, সোজা কথা বলে না",
+   "sex": "m",
+   "age": 66,
+   "height": 170,
+   "headRatio": 0.194,
+   "stoop": 3,
+   "build": {
+    "shoulders": 0.98,
+    "chest": 0.95,
+    "belly": 0,
+    "limbs": 0.92
+   },
+   "skin": "#90603f",
+   "face": {
+    "width": 0.75,
+    "jaw": 0.92,
+    "nose": 1.2,
+    "noseWidth": 1.1,
+    "cheeks": -0.05,
+    "wrinkles": 0.8,
+    "brow": 1.15,
+    "eyes": 1,
+    "lips": 0.95,
+    "lipColor": "#84493d"
+   },
+   "hair": {
+    "style": "long",
+    "color": "#4a403a",
+    "grey": 0.75
+   },
+   "beard": {
+    "style": "long",
+    "moustache": "walrus",
+    "color": "#4a403a",
+    "grey": 0.82
+   },
+   "wear": {
+    "kind": "robe",
+    "top": {
+     "kind": "plain",
+     "color": "#d2761e"
+    },
+    "embroidery": "#f0c24a",
+    "hem": {
+     "kind": "stripe",
+     "color": "#8a2a1c",
+     "second": "#f0c24a",
+     "size": 7
+    },
+    "trim": "#f0dca0",
+    "sleeve": 0.93,
+    "legs": "pants",
+    "bottom": {
+     "kind": "plain",
+     "color": "#e6d3a8"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#e6d3a8"
+    },
+    "feet": "bare"
+   },
+   "extras": [
+    {
+     "kind": "turban",
+     "cloth": {
+      "kind": "plain",
+      "color": "#c9521c"
+     }
+    },
+    {
+     "kind": "necklace",
+     "beads": 2,
+     "color": "#a8743c"
+    }
+   ],
+   "holds": {
+    "R": "ektara"
+   }
+  },
+  "nuri": {
+   "name": "নূরী",
+   "role": "ছোট্ট মেয়ে",
+   "about": "যা কেউ দেখে না, সে দেখে",
+   "sex": "f",
+   "age": 7,
+   "height": 114,
+   "headRatio": 0.266,
+   "legRatio": 0.43,
+   "build": {
+    "shoulders": 0.82,
+    "chest": 0.9,
+    "hips": 0.88,
+    "limbs": 0.86
+   },
+   "skin": "#b07a56",
+   "face": {
+    "width": 0.84,
+    "jaw": 0.9,
+    "chin": 0.6,
+    "nose": 0.62,
+    "noseWidth": 0.9,
+    "cheeks": 0.7,
+    "eyes": 1.38,
+    "wideEyes": 1.4,
+    "brow": 0.8,
+    "lips": 0.95,
+    "lipColor": "#b0554f",
+    "blush": 0.75,
+    "wrinkles": 0
+   },
+   "hair": {
+    "style": "twobraids",
+    "color": "#1a1210",
+    "tie": "#d8303a"
+   },
+   "wear": {
+    "kind": "frock",
+    "top": {
+     "kind": "floral",
+     "color": "#f0c040",
+     "second": "#d8432e",
+     "third": "#ffffff",
+     "size": 16
+    },
+    "sash": "#c0303a",
+    "sleeve": 0.3,
+    "legs": "none",
+    "bottom": {
+     "kind": "plain",
+     "color": "#fff2dc"
+    },
+    "feet": "sandals",
+    "feetColor": "#b5303a"
+   },
+   "extras": []
+  },
+  "salma": {
+   "name": "ডা. সালমা",
+   "role": "গ্রামের ডাক্তার",
+   "about": "ভূতে বিশ্বাস নেই, প্রমাণ চায়",
+   "sex": "f",
+   "age": 34,
+   "height": 163,
+   "headRatio": 0.198,
+   "build": {
+    "shoulders": 0.92,
+    "chest": 0.96,
+    "hips": 1,
+    "limbs": 0.88
+   },
+   "skin": "#c0906c",
+   "face": {
+    "width": 0.765,
+    "jaw": 0.9,
+    "chin": 0.85,
+    "nose": 0.92,
+    "noseWidth": 0.9,
+    "cheeks": 0.2,
+    "eyes": 1.08,
+    "wideEyes": 0.5,
+    "eyeTilt": 0.15,
+    "wrinkles": 0.05,
+    "brow": 0.95,
+    "lips": 1.05,
+    "lipColor": "#ac5552",
+    "blush": 0.5
+   },
+   "hair": {
+    "style": "none",
+    "color": "#1a1210"
+   },
+   "wear": {
+    "kind": "coat",
+    "top": {
+     "kind": "plain",
+     "color": "#f3f1ec"
+    },
+    "inner": "#3c6e8a",
+    "sleeve": 0.95,
+    "legs": "salwar",
+    "bottom": {
+     "kind": "plain",
+     "color": "#2f4a5e"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#2f4a5e"
+    },
+    "feet": "shoes",
+    "feetColor": "#5a3a2a"
+   },
+   "extras": [
+    {
+     "kind": "hijab",
+     "color": "#3c6e8a"
+    },
+    {
+     "kind": "stethoscope"
+    }
+   ]
+  }
+ },
+ "product": {
+  "name": "Demo gadget",
+  "body": "#f26a1b",
+  "base": "#22262b",
+  "metal": "#eef1f3"
+ },
+ "text": [],
+ "signs": [
+  "ভাই ভাই স্টোর",
+  "চা ঘর",
+  "নিউ টেইলার্স"
+ ],
+ "files": [
+  "public/logo.png"
+ ],
+ "guesses": [
+  "Everything: this is a demo cast, not made from a reference"
+ ]
 }

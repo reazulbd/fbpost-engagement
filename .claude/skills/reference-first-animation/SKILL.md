@@ -15,7 +15,7 @@ Remotion renders, three.js draws, everything is code. Talk to the person in thei
 2. **Cartoon animation**: modelling, rigging, expressions, storytelling, character animation.
 3. **Reference first**: nothing is modelled before a reference has been opened and measured. No reference: ask for one (photo, video, sketch, 3D file). If they want you to design it, say that the design sheet will then become the reference, and get a yes on that.
 4. **No unrequested changes**: design, colour, logo, text, proportion, face. See a problem, such as a misspelling on the label or a colour that is hard to read? Say so and ask; keep the original meanwhile.
-5. **Consistency**: one model, one `design.json`, used by every shot. Never build a second version of the same product or character for one scene.
+5. **Consistency**: one model per character or product, one `design.json`, used by every shot. Never build a second version of the same product or character for one scene.
 
 What is yours to decide without asking: camera, light, timing, acting, set, music, as long as the reference or the request does not say otherwise. Light must not make a product look like another colour.
 
@@ -26,7 +26,7 @@ Work in a copy, never in the skill. Paths are inside this skill's folder.
 ### 1. Set up
 ```bash
 cp -R <skill>/template my-film && cd my-film && npm install && pip install -r tools/requirements.txt
-npm run stills -- 1.5,3.6,6.2,9      # demo film: proves this computer can render. Open sheet_00.jpg
+npm run stills -- 0.5,3,7.6,9.4,13.4      # demo film: proves this computer can render. Open sheet_00.jpg
 ```
 Needs Node 18+, Python 3.9+, ffmpeg. The runner finds a browser and copes without a graphics card, only slower. `BROWSER=/path/to/chrome` overrides it.
 
@@ -43,24 +43,30 @@ Decide what each reference is for: **look** (must match), **motion** (timing and
 
 List what no reference shows (often the back) under `guesses` in `design.json`; the person has to hear about these. If two references contradict each other, ask which one counts.
 
-A reference may be a character or brand that belongs to someone else. Do not rebuild a famous character as if it were the person's own: say so and offer an original one with the same feeling. The person's own logo and product are fine.
+A reference may be a character or brand that belongs to someone else, or a screenshot of another creator's film. Take quality, light and mood from it, not the faces, costumes, title or name. Do not rebuild a famous character as if it were the person's own: say so and offer an original one with the same feeling. The person's own logo and product are fine.
 
 ### 3. Build the design
 | File | What |
 |---|---|
 | `design.json` | every colour, size, text and file name. Models read from here, so there is one place to look |
 | `src/product.ts` | the product. Read `references/product.md` |
-| `src/character.ts` | rig, face, hair, clothes. Read `references/character.md` |
+| `design.json` → `cast` | the characters: body, face, hair, beard, clothes, things they carry. Read `references/character.md`. Ten original people are ready to use or to change |
+| `src/character.ts`, `src/head.ts`, `src/props.ts` | only when a reference needs something the keys cannot describe |
 | `src/load.ts` | when the reference is a glb, obj or stl: use the file itself, do not rebuild it |
 
 Logos and labels: use the person's image file as a texture. Never redraw, retype or tidy a logo. If it is only visible in a photo, ask for the file.
 
 ### 4. Compare, then get the yes
 ```bash
-npm run sheet                # or: npm run sheet character | face | pose | product
+npm run sheet cast           # everybody: whole figure and face
+npm run sheet rahim          # one person from four sides
+npm run sheet faces rahim    # all emotions;  poses rahim = all poses
+npm run sheet lineup         # everybody side by side with names;  sets = the places;  product
 python3 tools/compare.py ref_front.jpg sheet/000000.jpeg --at shirt:412,300:270,430
 ```
 The sheet has neutral light, so its colours can be compared with the reference. `compare.py` puts both side by side, draws both outlines on top of each other and flags proportions off by more than 4 % and colours that differ visibly. It is a help, not the judge: open `compare.jpg` and look. Perspective in a photo or a sketch's loose lines can explain a flag; a clean report can still hide a wrong nose. Fix and repeat, usually two or three rounds.
+
+Do not take shortcuts on people. Open the close-up at full size and go through the detail list in `references/character.md` before showing anything: a plain head on a plain body is the first thing a person complains about.
 
 Then show the person `sheet_*.jpg` and `compare.jpg`, with a list of guesses and of anything you could not match. Ask one clear question: is this design right? **Stop here and wait.** Do not go on because it looks good to you.
 
@@ -83,11 +89,12 @@ Use the transcript for time only. Spelling on screen comes from the script. All 
 ### 6. Animate
 | File | What |
 |---|---|
-| `src/timeline.ts` | scenes, camera, acting keys, walk, titles |
+| `src/timeline.ts` | scenes as data: place, light, camera, who stands where, acting keys, walk, titles |
 | `src/acting.ts` | poses, emotions, walk, blink, lip sync |
 | `src/Film.tsx` | what moves in each scene |
-| `src/room.ts` | the set: keep, change or replace |
-| `src/config.ts` | size (4:5, 1:1, 9:16), fps, shop name, order screen |
+| `src/sets.ts` | the places: `river`, `yard`, `bazar`, `room`. Read `references/places.md` before building or lighting one |
+| `src/engine.ts` | light and colour grading per mood: `MOON`, `DUSK`, `DAY` |
+| `src/config.ts` | size (9:16, 4:5, 1:1, 16:9), fps, shop name, order screen |
 
 Every frame is a pure function of time: no `Math.random`, no clock, no value kept from the last frame. Frames are rendered out of order, anything else flickers.
 
@@ -105,9 +112,11 @@ If `render` refuses, do not approve it yourself to get past it. Undo the change,
 Open `check_0.jpg` and `check_1.jpg` and compare product and character with the approved sheet once more. Hand over the file with: a short table of time and picture, the guesses, anything that does not match the reference, and a request to listen once, because you cannot hear the mix.
 
 ## When they ask for a change
+**Another name** for a character is not a design change: `python3 tools/rename.py rahim "নতুন নাম"`. Sheet and `{rahim}` titles follow, the approval stays valid. Without arguments it lists everybody.
+
 Change that and nothing else. If it needs a second change (a longer name needs smaller type), say so before doing it. Run `python3 tools/lock.py status`: the list must hold only what they asked for. If the design changed, show the new sheet, get the yes, approve again. The lock file keeps the history, so "go back to the earlier colour" is easy.
 
 Keep the project folder. The next film with the same product or character starts from a copy of it, lock included.
 
 ## Be honest about the limits
-Good at: clean stylised 3D, toy-like cartoon characters, plastic, metal, cloth, products with clear shapes. Weak at: photo-real people, long flowing hair, realistic cloth and fur, feature-film quality. Say so before starting, not after. A flat 2D cartoon is another kind of job; if the `3d-product-ad-video` skill is installed, its 2D story mode does that.
+Good at: stylised 3D people with real cloth patterns, strand hair, wrinkles and full expressions, moonlit and lantern-lit places, plastic, metal, products with clear shapes. Weak at: photo-real people, cloth and hair that swing by themselves, crowds, feature-film quality. Say so before starting, not after. A flat 2D cartoon is another kind of job; if the `3d-product-ad-video` skill is installed, its 2D story mode does that.

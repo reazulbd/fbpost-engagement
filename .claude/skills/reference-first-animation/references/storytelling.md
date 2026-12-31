@@ -17,9 +17,16 @@ The first two seconds must already move. End on a face, not on an action. In a p
 | 0-3 | "Every morning..." | Rafi walks in, looks around | wide | walk, thinking |
 
 - Wide to show where, medium for body acting, close for feeling. Cut when the idea changes, not to be lively.
-- Camera distance for a 110 cm character: 380 to 450 wide, 260 to 330 whole figure, 130 to 160 face, 60 to 90 product on the table.
+- Camera distance in 9:16 for an adult: 800 to 1200 the place, 550 to 700 two or three people, 420 whole figure, 150 to 180 face; children about a third closer. Product on the table 60 to 90. At 650 the picture is about 280 cm wide.
 - Leave room in front of a character's face and walk. Two people talking: keep each on their own side of the picture.
 - One camera move per shot, slow. During a joke the camera stands still.
+
+## A scene in `timeline.ts`
+```ts
+{ id: 'yard', from: 3.6, set: 'yard', look: 'moon', cam: [[3.6, 6, 7, 700, 20, 115, -60, 0, 2], [8, 2, 5, 540, 20, 105, 0, 0, 2.5]],
+  actors: [{ who: 'gofur', x: 10, z: -190, turn: 4, walk: [30, 60, 3.6, 78], speak: [[6, 7]], act: [{ t: 3.6, pose: 'guard', face: 'neutral' }] }] }
+```
+`{gofur}` in a title becomes the character's current name. Write names that way, so renaming works. `product: true` drops the product onto the table of `room`.
 
 ## Acting keys
 ```ts
@@ -33,9 +40,9 @@ The first two seconds must already move. End on a face, not on an action. In a p
 - `d`: 0.25 to 0.35 shock, 0.45 normal, 0.7 to 1.0 sad, tired, thinking.
 - Overlap: let the product land, then the reaction, then the title. Not all in one frame.
 
-`walk(f, t, speed, stride, amount)` with `speed` in cm per second: stroll 45, normal 60 to 70, hurry 110 with a longer stride. The character has to move at that speed; the last argument fades the walk out before standing still.
+`walk(f, t, speed, stride, amount)` is called for you by `walk: [to x, to z, start, speed]` in an actor, with `speed` in cm per second: stroll 45, normal 60 to 70, hurry 110 with a longer stride. The character has to move at that speed; the last argument fades the walk out before standing still.
 
-`talk()` moves the mouth from the voice while `SPEAK` says it is this character's turn. A narrator is not a character: leave `SPEAK` empty then and act the reactions.
+`talk()` moves the mouth from the voice while `speak: [[from, to]]` says it is this character's turn. A narrator is not a character: leave `speak` out then and act the reactions.
 
 ## Following a reference video
 Read the frames from `refs.py`. Note the time of each main pose, not each frame, and set keys there. Copy timing, posing and camera; the look comes from the look reference. Say which movements you simplified.
