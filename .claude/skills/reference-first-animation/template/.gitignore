@@ -11,3 +11,6 @@ mix.wav
 voice16.wav
 voice48.wav
 __pycache__/
+voice/
+voice.mp3
+voice.json
