@@ -4,6 +4,7 @@ python3 tools/voice.py try <id> <voice_id> "text"   one sample -> voice/try_<id>
 python3 tools/voice.py set <id> <voice_id> "words"  keep this voice; "words" = what the person said when choosing it
 python3 tools/voice.py make lines.json          every line -> voice/, joined to voice.mp3, times in voice.json
 lines.json: [{"who": "nuri", "say": "...", "at": 1.5}, {"who": "bhoba", "say": "...", "gap": 0.4}]   at = second in the film, or gap = pause after the line before
+Add pitch=3 to try or set for a child's voice: 3 half tones higher, same speed, no extra credits. Between -4 and 6 sounds natural.
 A line already spoken with the same words and voice is taken from voice/ and costs no credits.
 The key is never in a file: it is a network secret for api.elevenlabs.io (header xi-api-key), or the variable ELEVENLABS_API_KEY."""
 import sys,json,os,hashlib,urllib.request,urllib.error,wave,tempfile,datetime
@@ -27,9 +28,11 @@ def speak(text,v):
     if not os.path.exists(f):
         d=call(f"text-to-speech/{v['voice']}?output_format=mp3_44100_128",b);open(f+'.part','wb').write(d);os.replace(f+'.part',f);print('spoken, %d letters'%len(text))
     return f
-def pcm(f):
+PITCH=[float(x[6:]) for x in sys.argv if x.startswith('pitch=')];sys.argv=[x for x in sys.argv if not x.startswith('pitch=')]
+def shift(p):k=2**(p/12);return ['-af',f'aresample={R},asetrate={int(R*k)},aresample={R},atempo={1/k:.5f}'] if p else []
+def pcm(f,p=0):
     with tempfile.TemporaryDirectory() as t:
-        o=os.path.join(t,'a.wav');run(['-v','error','-y','-i',f,'-ar',str(R),'-ac','1','-c:a','pcm_s16le',o]);w=wave.open(o);a=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768
+        o=os.path.join(t,'a.wav');run(['-v','error','-y','-i',f,*shift(p),'-ar',str(R),'-ac','1','-c:a','pcm_s16le',o]);w=wave.open(o);a=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768
     loud=np.where(np.abs(a)>.012)[0]
     if not len(loud):sys.exit(f+' is silent')
     a=a[max(0,loud[0]-int(.03*R)):loud[-1]+int(.12*R)].copy();return a*.11/(np.sqrt((a**2).mean())+1e-9)
@@ -41,15 +44,15 @@ if __name__=='__main__':
             l=v.get('labels') or {};s=f"{v['voice_id']}  {v['name']}  "+', '.join(str(x) for x in l.values() if x)
             if w in s.lower():print(s)
     elif c=='try' and len(sys.argv)>4:
-        known(sys.argv[2]);f=speak(' '.join(sys.argv[4:]),{'voice':sys.argv[3]});o=f'voice/try_{sys.argv[2]}_{sys.argv[3][:8]}.mp3';open(o,'wb').write(open(f,'rb').read());print(o)
+        known(sys.argv[2]);f=speak(' '.join(sys.argv[4:]),{'voice':sys.argv[3]});p=PITCH[0] if PITCH else 0;o=f'voice/try_{sys.argv[2]}_{sys.argv[3][:8]}'+(f'_p{p:g}' if p else '')+'.mp3';run(['-v','error','-y','-i',f,*shift(p),'-b:a','128k',o]);print(o)
     elif c=='set' and len(sys.argv)>4:
-        i=sys.argv[2];known(i);v=voices();old=v.get(i,{}).get('voice');v[i]={**v.get(i,{}),'voice':sys.argv[3],'model':v.get(i,{}).get('model','eleven_v3'),'said':' '.join(sys.argv[4:]),'when':datetime.date.today().isoformat()};json.dump(v,open(VF,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(i,':',old or 'no voice','->',sys.argv[3])
+        i=sys.argv[2];known(i);v=voices();old=v.get(i,{}).get('voice');v[i]={**v.get(i,{}),'voice':sys.argv[3],'model':v.get(i,{}).get('model','eleven_v3'),'pitch':PITCH[0] if PITCH else 0,'said':' '.join(sys.argv[4:]),'when':datetime.date.today().isoformat()};json.dump(v,open(VF,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(i,':',old or 'no voice','->',sys.argv[3])
     elif c=='make' and len(sys.argv)>2:
         L=json.load(open(sys.argv[2],encoding='utf-8'));v=voices();miss=sorted({l['who'] for l in L}-set(v))
         if miss:sys.exit('no voice chosen for: '+', '.join(miss))
         t=0.;P=[];T=[]
         for l in L:
-            a=pcm(speak(l['say'],v[l['who']]));s=float(l['at']) if 'at' in l else t+float(l.get('gap',.35))*(1 if T else 0)
+            a=pcm(speak(l['say'],v[l['who']]),v[l['who']].get('pitch',0));s=float(l['at']) if 'at' in l else t+float(l.get('gap',.35))*(1 if T else 0)
             if T and s<t-.02:print(f"OVERLAP: {l['who']} starts at {s:.2f}, the line before ends at {t:.2f}")
             P.append((s,a));t=s+len(a)/R;T.append({'who':l['who'],'from':round(s,2),'to':round(t,2),'say':l['say']})
         m=np.zeros(int((max(s+len(a)/R for s,a in P)+.3)*R))
