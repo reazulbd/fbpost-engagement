@@ -19,7 +19,7 @@ The first two seconds must already move. End on a face, not on an action. In a p
 - Wide to show where, medium for body acting, close for feeling. Cut when the idea changes, not to be lively.
 - Camera distance in 9:16 for an adult: 800 to 1200 the place, 550 to 700 two or three people, 420 whole figure, 150 to 180 face; children about a third closer. Product on the table 60 to 90. At 650 the picture is about 280 cm wide.
 - Leave room in front of a character's face and walk. Two people talking: keep each on their own side of the picture.
-- One camera move per shot, slow. During a joke the camera stands still.
+- Ready moves (zoom, pan, crane, follow): `camera.md`. One camera move per shot, slow. During a joke the camera stands still.
 
 ## A scene in `timeline.ts`
 ```ts

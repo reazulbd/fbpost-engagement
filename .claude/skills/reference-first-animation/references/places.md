@@ -1,15 +1,39 @@
 # Places, light and colour grading
 
-## Ready places (`src/sets.ts`)
-| Set | What is there | Suits | Floor for people |
+## Ready places
+`set` in a scene picks the place, `look` the time of day. Every place has a day and a night version; the look decides which one is built.
+
+| Set | What is there | Suits | Free floor for people (x, z) |
 |---|---|---|---|
-| `river` | moon, stars, palms, waves with moon and lamp glitter, wooden boat with woven hood, lantern | night, mystery, travel | on the boat: x -20 to 200, z -20 to 20 |
-| `yard` | mud house with straw roof, lit door and window, veranda, path, grass, banana plants, tree, haystack, fence, fireflies | village, family, ghost story | path: x -40 to 80, z -200 to 250 |
-| `bazar` | six shops with shutters and awnings, signs from `signs` in `design.json`, bulbs, wires, bench, fruit crates, wet street | town, comedy, trade | x -400 to 400, z -100 to 200 |
-| `room` | table and wall, for products | ads | product on the table at 0, 0, 0 |
+| `haat` | village market: banyan with a round seat, stalls under cloth, vegetables, spices, fish, cloth, clay pots, tea stall, van cart, palms, bamboo | trade, gossip, comedy, village life | -250 to 250, -120 to 250 |
+| `yard` | mud house with straw roof, veranda, path, grass, banana, flowers, haystack, fence; fireflies at night | village, family, ghost story | -40 to 80, -200 to 250 |
+| `river` | boat with woven hood, palms, water; moon and lantern at night | travel, mystery, fishing | on the boat: -20 to 200, -20 to 20 |
+| `city` | flats with balconies and washing, shops, pavement, flame trees, wires, rickshaw; cars, auto rickshaws and a bus drive by | town, work, getting lost | pavement: any x, -290 to -185; the floor is 16 cm up. The road is traffic: nobody stands there. `traffic: 'none'` in the scene empties the road for dialogue, `'all'` adds the lane in front of the camera |
+| `bazar` | six shops with shutters and awnings, bulbs, bench, fruit | small town, comedy, trade | -400 to 400, -100 to 200 |
+| `home` | family home: bed, clothes stand, sofa, cupboard, table, fan, clock, rug, window | family, everyday | -120 to 150, -80 to 160 |
+| `hut` | village room: mud walls with painted pattern, cot with stitched quilt, trunk, hanging pots, mat, lantern | village family, bedtime story | -110 to 170, -90 to 160 |
+| `kitchen` | stove with flame and steam, sink, spices, fridge, sacks | cooking, talk | -190 to 170, -140 to 160 |
+| `room` | table and wall | products | product on the table at 0, 0, 0 |
+
+| Look | When | For |
+|---|---|---|
+| `sun` | bright day | all outdoor places |
+| `golden` | late afternoon | outdoor, tender or ending |
+| `dusk` | evening, bulbs on | `bazar`, `city`, `haat` |
+| `moon` | night | `river`, `yard` |
+| `indoor` / `lamp` | room by day / in the evening | `home`, `hut`, `kitchen` |
+| `day` | soft neutral light | `room`, products |
+
+Shop signs come from `signs` in `design.json`. Leaves, grass, washing, curtains, fan, steam, water and traffic move by themselves.
+
+Another corner of the same place looks like a new place: turn the camera (`az` -40 to 40) before building something new. In rooms stay within `az` ±35, or the open side shows.
+
+## Trees and things to add
+`src/nature.ts`: `tree` (leaf tone, optional blossom such as the red flame tree), `palm`, `banana`, `bambooClump`, `bush` (optional flower colour), `grass`, `pot`, `sky` (clouds 0 to 1), `treeline`. `windy(material, cm)` makes anything sway.
+`src/things.ts`: `rickshaw`, `autoRickshaw`, `car`, `bus`, `vanCart`, `basket`, `veg`, `fishTray`, `sack`, `scale`, `kettle`, `stool`, `bed`, `alna`, `almirah`, `chair`, `diningTable`, `sofa`, `showcase`, `fan`, `clock`, `jugSet`. Each returns an object to place with `position` and `rotation`.
 
 ## Building a new one
-Write a `buildX(): Place` and add it to `SETS`. Units are cm, ground y = 0. Three depths are needed or it looks like a stage: something near (grass, a post), the place itself, something far (tree line, sky). Then:
+Write a `buildX(day): Place` and add it to `SETS`; `day` is true for the daylight version. Units are cm, ground y = 0. Three depths are needed or it looks like a stage: something near (grass, a post), the place itself, something far (tree line, sky). Then:
 - Nothing perfectly straight or evenly spaced: use `hash()` for angle, size and tone.
 - Every big surface has a texture with bump, and wear: cracks, stains, planks of different tone. `mud()`, `planks()`, `bark()` are ready.
 - Thousands of small things (grass, straw, leaves) go into one `InstancedMesh`.
@@ -22,6 +46,10 @@ Write a `buildX(): Place` and add it to `SETS`. Units are cm, ground y = 0. Thre
 |---|---|---|
 | `MOON` | night, mystery, tenderness | blue moon and rim, orange flames, shadows lifted to blue |
 | `DUSK` | evening, busy, warm | low orange sun, violet shadows |
+| `SUN` | open, cheerful | strong warm sun, blue shadows, haze far away |
+| `GOLDEN` | tender, farewell | low honey sun, strong rim |
+| `INDOOR` | calm, everyday | soft light from the front right |
+| `LAMP` | cosy, story time | warm lamps against a blue window |
 | `DAY` | product, happy | soft and neutral |
 | `STUDIO` | design sheet only | no grading, so colours can be compared |
 

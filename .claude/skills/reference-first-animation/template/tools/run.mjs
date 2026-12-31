@@ -1,4 +1,4 @@
-// node tools/run.mjs sheet cast|lineup|sets|product|<id>    design sheet for approval -> sheet_*.jpg, stills in sheet/
+// node tools/run.mjs sheet cast|lineup|sets|moves|product|<id>    design sheet for approval -> sheet_*.jpg, stills in sheet/
 // node tools/run.mjs sheet faces|poses <id>                all emotions or poses of one character
 // node tools/run.mjs stills 0.5,3.2,8 [scale 0.5]           moments of the film      -> sheet_*.jpg, stills in stills/
 // node tools/run.mjs preview [from] [to]                    small quick draft        -> preview.mp4
@@ -9,7 +9,7 @@ import fs from 'fs'; import os from 'os'; import path from 'path'; import { spaw
 const [mode, a, b] = process.argv.slice(2), linux = process.platform === 'linux', gpu = !linux || fs.existsSync('/dev/dri');
 const found = [process.env.BROWSER, linux && '/opt/pw-browsers/chromium', linux && '/usr/bin/google-chrome', linux && '/usr/bin/chromium'].find((f) => f && fs.existsSync(f));
 const chromiumOptions = { gl: process.env.GL || (gpu ? 'angle' : 'swangle') }, base = { chromiumOptions, timeoutInMilliseconds: 600000, logLevel: 'error', ...(found ? { browserExecutable: found, chromeMode: 'chrome-for-testing' } : {}) };
-const format = process.env.FORMAT || (mode === 'sheet' ? (a === 'lineup' ? '16:9' : a === 'sets' ? undefined : '4:5') : undefined);
+const format = process.env.FORMAT || (mode === 'sheet' ? (a === 'lineup' ? '16:9' : a === 'sets' || a === 'moves' ? undefined : '4:5') : undefined);
 const inputProps = { ...(format ? { format } : {}), ...(mode === 'sheet' ? { part: a || 'cast', who: b } : {}), ss: Number(process.env.SS || (mode === 'preview' ? 0.5 : gpu ? 1.5 : 1)) }, py = process.env.PYTHON || 'python3';
 if (!['sheet', 'stills', 'preview', 'render'].includes(mode)) { console.log('use: sheet | stills | preview | render'); process.exit(1); }
 console.log(`${mode}: ${gpu ? 'graphics card' : 'no graphics card, this is slow'}, browser ${found || 'from Remotion'}`);

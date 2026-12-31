@@ -2,7 +2,9 @@
 // because frames are rendered out of order by several browsers at once.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
-import { createEngine, spline, DAY, DUSK, MOON } from './engine';
+import { createEngine, spline, DAY, DUSK, MOON, SUN, GOLDEN, INDOOR, LAMP } from './engine';
+import { handheld } from './camera';
+import { wind } from './nature';
 import { SETS } from './sets';
 import { blob } from './room';
 import { buildProduct } from './product';
@@ -13,23 +15,27 @@ import { BRAND, FPS, W, HT } from './config';
 import { SCENES, Actor, TITLES, ORDER } from './timeline';
 import { INK, HOT, RED, GRAD, WHITE, Y, p, lerp, io, oE, sm, spring, soft, f, Line, WhatsApp } from './ui';
 
-const LOOKS = { moon: MOON, dusk: DUSK, day: DAY }, sceneAt = (t: number) => SCENES.filter((k) => t >= k.from - 1e-4).pop() ?? SCENES[0];
+/** light and time of day. `day` is the soft product light, `sun` the open sky, `indoor` a room by day, `lamp` a room in the evening */
+export const LOOKS = { moon: MOON, dusk: DUSK, day: DAY, sun: SUN, golden: GOLDEN, indoor: INDOOR, lamp: LAMP };
+const DAYLIGHT = ['day', 'sun', 'golden', 'indoor'], sceneAt = (t: number) => SCENES.filter((k) => t >= k.from - 1e-4).pop() ?? SCENES[0];
 
 let S: any = null;
 /** engine plus everything that was built so far. People and places are built when first needed */
 export const stage = () => { if (S) return S; const e = createEngine(), people: Record<string, any> = {}, places: Record<string, any> = {}; let prod: any; const hide = () => { for (const o of [...Object.values(people).map((a: any) => a.root), ...Object.values(places).map((p: any) => p.g), prod?.root]) if (o) o.visible = false; };
-  return (S = { ...e, clear: hide, actor: (id: string) => { if (!people[id]) { if (!CAST[id]) throw new Error(`nobody called "${id}" in design.json`); people[id] = buildCharacter(CAST[id]); const c = people[id], sh = blob(c.root, 0, 0.6, 2, c.height * 0.42, c.height * 0.34, 0.6); sh.renderOrder = 2; e.scene.add(c.root); c.root.visible = false; } return people[id]; }, place: (n: keyof typeof SETS) => { if (!places[n]) { places[n] = SETS[n](); e.scene.add(places[n].g); } places[n].g.visible = true; return places[n]; }, product: () => { if (!prod) { prod = buildProduct(); e.scene.add(prod.root); } return prod; } }); };
+  return (S = { ...e, clear: hide, actor: (id: string) => { if (!people[id]) { if (!CAST[id]) throw new Error(`nobody called "${id}" in design.json`); people[id] = buildCharacter(CAST[id]); const c = people[id], sh = blob(c.root, 0, 0.6, 2, c.height * 0.42, c.height * 0.34, 0.6); sh.renderOrder = 2; e.scene.add(c.root); c.root.visible = false; } return people[id]; }, place: (n: keyof typeof SETS, look: keyof typeof LOOKS) => { const day = DAYLIGHT.includes(look), k = n + day; if (!places[k]) { places[k] = SETS[n](day); e.scene.add(places[k].g); } places[k].g.visible = true; return places[k]; }, product: () => { if (!prod) { prod = buildProduct(); e.scene.add(prod.root); } return prod; } }); };
 
 /** falls from above, two small bounces, rest. q = seconds since the fall began */
 export const drop = (q: number, H = 70) => { const a = 0.42, b = 0.26, c = 0.14; return q < 0 ? H : q < a ? H * (1 - (q / a) ** 2) : q < a + b ? 4 * 4.9 * ((q - a) * (a + b - q)) / (b * b) : q < a + b + c ? (4 * (q - a - b) * (a + b + c - q)) / (c * c) : 0; };
 
+/** where the actor is now, for a camera that follows */
+const where = (a: Actor, t: number): [number, number] => { if (!a.walk) return [a.x, a.z]; const [tx, tz, t0, sp] = a.walk, k = Math.max(0, Math.min(1, ((t - t0) * sp) / Math.hypot(tx - a.x, tz - a.z))); return [a.x + (tx - a.x) * k, a.z + (tz - a.z) * k]; };
 const play = (a: Actor, t: number, i: number, floor: number) => { const c = stage().actor(a.who), D = Math.PI / 180; let f = talk(alive(act(a.act, t), t, i + 1), t, a.speak ?? []), x = a.x, z = a.z, ry = a.turn * D;
   if (a.walk) { const [tx, tz, t0, sp] = a.walk, d = Math.hypot(tx - x, tz - z), dur = d / sp, q = Math.max(0, Math.min(dur, t - t0)), going = Math.min(1, (dur - q) / 0.28), k = (q * sp) / d, way = Math.atan2(tx - x, tz - z), e = io(p(t, t0 + dur - 0.2, 0.5)); if (going > 0) f = walk(f, q, sp, c.height * 0.25, going); x += (tx - x) * k; z += (tz - z) * k; ry = way + (((ry - way + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * e; }
   c.root.visible = true; c.root.position.set(x, floor, z); c.root.rotation.y = ry; c.root.updateMatrixWorld(true); c.pose(f); for (const h of Object.values(c.held) as any[]) h.burn?.(t); };
 
-const draw = (t: number) => { const s = stage(), sc = sceneAt(t), last = sc.cam[sc.cam.length - 1]; s.clear(); s.setLook(LOOKS[sc.look]); const set = s.place(sc.set); (sc.actors ?? []).forEach((a, i) => play(a, t, i, set.floor)); set.tick(t);
+const draw = (t: number) => { const s = stage(), sc = sceneAt(t), last = sc.cam[sc.cam.length - 1]; s.clear(); s.setLook(LOOKS[sc.look]); const set = s.place(sc.set, sc.look); wind.value = t; set.traffic?.(sc.traffic ?? 'far'); (sc.actors ?? []).forEach((a, i) => play(a, t, i, set.floor)); set.tick(t);
   if (sc.product) { const o = s.product().root; o.visible = true; o.position.set(0, drop(t - sc.from), 0); o.rotation.y = lerp(-5.4, -0.2, 1 - (1 - p(t, sc.from, 1.4)) ** 3); }
-  const key = spline(sc.cam, t); s.aim(key); const L = sc.light ?? [last[4], last[5] * 0.6, last[6], Math.min(700, last[3] * 0.75)]; s.light(L[0], L[1], L[2], L[3]); s.dof.m.uniforms.edge.value = DESIGN.look?.outline ?? 0; s.render(t); };
+  let key = spline(sc.cam, t); const f = sc.follow && (sc.actors ?? []).find((a) => a.who === sc.follow); if (f) { const [fx, fz] = where(f, t); key[4] += fx; key[6] += fz; } if (sc.handheld) key = handheld(key, t, sc.handheld); s.aim(key); const L = sc.light ?? (f || sc.look === 'sun' || sc.look === 'golden' ? [key[4], key[5] * 0.6, key[6] - 60, Math.max(260, Math.min(900, last[3]))] : [last[4], last[5] * 0.6, last[6], Math.min(700, last[3] * 0.75)]); s.light(L[0], L[1], L[2], L[3]); s.dof.m.uniforms.edge.value = DESIGN.look?.outline ?? 0; s.render(t); };
 let loading: Promise<any>; /** fonts and logo, once */
 export const loadAll = () => (loading ??= (() => { const font = (u: string, r: string) => new FontFace('Ad', `url(${staticFile('fonts/' + u)})`, { weight: '800', unicodeRange: r }).load().then((x) => document.fonts.add(x)), im = new Image(); im.src = staticFile(BRAND.logo); return Promise.all([im.decode(), font('baloo-da-2-bengali-800-normal.woff2', 'U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC'), font('baloo-da-2-latin-800-normal.woff2', 'U+0020-007E,U+00A0-00FF,U+2010-2026')]); })());
 
@@ -48,7 +54,7 @@ export const Film: React.FC = () => {
   const t = useCurrentFrame() / FPS, [ready, setReady] = useState(false), [done, setDone] = useState(false), [hold] = useState(() => delayRender('load', { timeoutInMilliseconds: 600000 }));
   useEffect(() => { loadAll().then(() => setReady(true)); }, []);
   useEffect(() => { if (ready && done) continueRender(hold); }, [ready, done]);
-  if (!ready) return null; const dark = sceneAt(t).look !== 'day', v = dark ? '6,9,20' : '255,250,240', E = ORDER.from, veil = dark ? 0 : Math.max(0, ...TITLES.map((q) => sm(p(t, q.a - 0.1, 0.3)) * (1 - sm(p(t, q.b - 0.25, 0.25)))));
+  if (!ready) return null; const dark = !DAYLIGHT.includes(sceneAt(t).look), v = dark ? '6,9,20' : '255,250,240', E = ORDER.from, veil = dark ? 0 : Math.max(0, ...TITLES.map((q) => sm(p(t, q.a - 0.1, 0.3)) * (1 - sm(p(t, q.b - 0.25, 0.25)))));
   return <AbsoluteFill style={{ overflow: 'hidden' }}>
     <World t={t} onDone={() => setDone(true)} />
     {/* a soft veil behind the titles, only while there is one so they stay readable on any picture */}

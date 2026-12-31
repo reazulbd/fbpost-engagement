@@ -1,6 +1,6 @@
 ---
 name: reference-first-animation
-description: Makes 3D product animation (ads, cinematic showcase, promo video) and 3D cartoon animation (character modelling, rigging, facial expressions, lip sync, acting, storytelling) that follows the person's own references exactly. Builds from their photo, video, sketch or 3D file, shows a design sheet for approval, locks the approved design, and changes no colour, logo, text, proportion or face without permission, so product and characters stay identical in every shot. Use it whenever someone wants an animation, cartoon, character, mascot, product video, promo, reel or story film, in Bangla, Banglish or any language, and especially when they attach a reference, want a character in the video, say "exactly like this", "don't change anything", "same character", or continue or correct an earlier animation, even if they do not name this skill.
+description: Makes 3D product animation (ads, cinematic showcase, promo video) and 3D cartoon animation (character modelling, rigging, facial expressions, lip sync, acting, storytelling) that follows the person's own references exactly. Builds from their photo, video, sketch or 3D file, shows a design sheet for approval, locks the approved design, and changes no colour, logo, text, proportion or face without permission, so product and characters stay identical in every shot. Use it whenever someone wants an animation, cartoon, character, mascot, product video, promo, reel or story film, in Bangla, Banglish or any language, and especially when they attach a reference, want a character in the video, say "exactly like this", "don't change anything", "same character", ask for their master characters by name, or continue or correct an earlier animation, even if they do not name this skill.
 ---
 
 # Reference-first animation
@@ -8,6 +8,14 @@ description: Makes 3D product animation (ads, cinematic showcase, promo video) a
 The person decides how things look; you make them move. They have usually been let down before by a tool that "improved" their logo or gave their character a new face in every shot. So the work has one approval gate: **references → design sheet → their yes → lock → film**. Until the yes, no film is rendered. After it, the design changes only when they ask.
 
 Remotion renders, three.js draws, everything is code. Talk to the person in their language (Bangla or Banglish gets the same back), in plain words about what they will see. They are often a shop owner or storyteller, not a programmer.
+
+## The master cast
+Ten characters are approved and permanent: রহিম মিস্ত্রি `rahim`, জমিলা খালা `jomila`, তোতা জেলে `tota`, শিউলি `shiuli`, বাবলু `bablu`, মতি মাস্টার `moti`, গফুর চৌকিদার `gofur`, ভবা বাউল `bhoba`, নূরী `nuri`, ডা. সালমা `salma`. Their look is in `template/design.json`, locked by `template/master.lock.json`; pictures are in `masters/`. (`design.json` has the current names if one was renamed.)
+
+- When the person tells a story with these people, use them as they are, in every film. No new design sheet and no new yes is needed for the cast; go straight to the story plan. Never remodel, restyle or "improve" one, and never let another file or tool redraw them.
+- Before the first render of a film with only masters: `python3 tools/lock.py approve "master cast, approved earlier"`. New product or new person in the film? That part still needs its own sheet and yes.
+- Someone new for a story: add an entry to `cast`, show the sheet, get the yes. Then `lock.py master "their words"` if they should become permanent.
+- Asked to change a master (other shirt for one film counts)? Ask whether it is for this film or for good. For one film: copy the entry under a new id, such as `rahim_eid`. For good: change it, show the sheet, `lock.py master "their words"`, and give them the updated skill, because this copy is where the next film starts.
 
 ## The five rules
 
@@ -61,7 +69,7 @@ Logos and labels: use the person's image file as a texture. Never redraw, retype
 npm run sheet cast           # everybody: whole figure and face
 npm run sheet rahim          # one person from four sides
 npm run sheet faces rahim    # all emotions;  poses rahim = all poses
-npm run sheet lineup         # everybody side by side with names;  sets = the places;  product
+npm run sheet lineup         # everybody side by side with names;  sets = all places by day and evening;  moves = all camera moves;  product
 python3 tools/compare.py ref_front.jpg sheet/000000.jpeg --at shirt:412,300:270,430
 ```
 The sheet has neutral light, so its colours can be compared with the reference. `compare.py` puts both side by side, draws both outlines on top of each other and flags proportions off by more than 4 % and colours that differ visibly. It is a help, not the judge: open `compare.jpg` and look. Perspective in a photo or a sketch's loose lines can explain a flag; a clean report can still hide a wrong nose. Fix and repeat, usually two or three rounds.
@@ -92,8 +100,10 @@ Use the transcript for time only. Spelling on screen comes from the script. All 
 | `src/timeline.ts` | scenes as data: place, light, camera, who stands where, acting keys, walk, titles |
 | `src/acting.ts` | poses, emotions, walk, blink, lip sync |
 | `src/Film.tsx` | what moves in each scene |
-| `src/sets.ts` | the places: `river`, `yard`, `bazar`, `room`. Read `references/places.md` before building or lighting one |
-| `src/engine.ts` | light and colour grading per mood: `MOON`, `DUSK`, `DAY` |
+| `src/camera.ts` | ready camera moves: zoom in and out, lens zoom, pan, tilt, orbit, crane, slide, follow, held by hand. Read `references/camera.md` |
+| `src/sets.ts` | the places, each by day and by night: `river`, `yard`, `haat` (village market), `bazar`, `city`, `home`, `hut`, `kitchen`, `room`. Read `references/places.md` before using, building or lighting one |
+| `src/nature.ts`, `src/things.ts` | trees, palms, bamboo, bushes, grass, sky; vehicles, market goods, furniture |
+| `src/engine.ts` | light and colour grading per mood: `sun`, `golden`, `dusk`, `moon`, `indoor`, `lamp`, `day` |
 | `src/config.ts` | size (9:16, 4:5, 1:1, 16:9), fps, shop name, order screen |
 
 Every frame is a pure function of time: no `Math.random`, no clock, no value kept from the last frame. Frames are rendered out of order, anything else flickers.
