@@ -26,7 +26,7 @@ Colours are hex. Numbers around 1 are factors, 1 = average.
 | `legRatio`, `stoop` | legs / height (.465; children .43), bent back in degrees |
 | `build` | `shoulders`, `chest`, `hips`, `limbs` around 1; `belly` -0.2 to 1 |
 | `skin` | base colour; blush, stubble shadow and lips are added |
-| `face` | `cute` 0-1 (default 1): 1 = round soft storybook face with big shining eyes, 0 = bony and realistic. People call a low value rough; go below .7 only when the reference asks for it. `width` .72-.84, `jaw`, `chin`, `nose`, `noseWidth`, `lips`, `brow`, `eyes` around 1; `cheeks` -.15 to .7; `eyeTilt`, `wideEyes`, `blush`, `wrinkles` 0-1; `iris`, `lipColor` |
+| `face` | `cute` 0-1 (default 1): 1 = full cheeks, small soft chin, features low on the face, big shining eyes with curled lashes, white-toothed smile, smooth skin (`sheet smiles` shows everybody), 0 = bony and realistic. People call a low value rough; go below .7 only when the reference asks for it. `width` .72-.84, `jaw`, `chin`, `nose`, `noseWidth`, `lips`, `brow`, `eyes` around 1; `cheeks` -.15 to .7; `eyeTilt`, `wideEyes`, `blush`, `wrinkles` 0-1; `iris`, `lipColor` |
 | `hair` | `style`: `short side spiky curly long bun braid twobraids bald none`; `color`, `grey` 0-1, `tie` |
 | `beard` | `style`: `none stubble short goatee long`; `moustache`: `none thin thick walrus curled`; `color`, `grey` |
 | `wear.kind` | `shirt vest jersey sweater uniform coat panjabi robe kameez frock saree none` |

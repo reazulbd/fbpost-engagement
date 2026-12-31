@@ -27,7 +27,7 @@ export const POSES = {
 /** face only */
 export const FACES = {
   neutral: { smile: 0.6 },
-  happy: { smile: 0.95, open: 0.32, brow: 0.35, squint: 0.35 },
+  happy: { smile: 0.95, open: 0.42, brow: 0.35, squint: 0.35 },
   laugh: { smile: 1, open: 0.8, brow: 0.5, lidL: 0.95, lidR: 0.95, squint: 0.7 },
   sad: { smile: -0.8, brow: 0.05, browTilt: -0.85, lidL: 0.32, lidR: 0.32, gazeY: -0.45 },
   angry: { smile: -0.65, brow: -0.55, browTilt: 0.95, squint: 0.55, lidL: 0.22, lidR: 0.22, wide: 0.1 },

@@ -96,7 +96,7 @@
     "brow": 0.85,
     "eyes": 0.96,
     "lips": 0.85,
-    "lipColor": "#96463e"
+    "lipColor": "#b85a56"
    },
    "hair": {
     "style": "bun",
@@ -266,7 +266,7 @@
     "eyeTilt": 0.25,
     "brow": 0.9,
     "lips": 1.15,
-    "lipColor": "#b5484c",
+    "lipColor": "#cf5a66",
     "blush": 0.6,
     "wrinkles": 0
    },
@@ -639,7 +639,7 @@
     "wideEyes": 1.4,
     "brow": 0.8,
     "lips": 0.95,
-    "lipColor": "#b0554f",
+    "lipColor": "#cf6468",
     "blush": 0.75,
     "wrinkles": 0
    },
