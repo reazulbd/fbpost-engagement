@@ -2,6 +2,7 @@
 python3 tools/voice.py list [word]              voices in the account; word = search in name and labels
 python3 tools/voice.py try <id> <voice_id> "text"   one sample -> voice/try_<id>_<voice>.mp3, to listen to before choosing
 python3 tools/voice.py set <id> <voice_id> "words"  keep this voice; "words" = what the person said when choosing it
+python3 tools/voice.py change <id> <voice_id> "words"  replace a voice that is already kept; only when the person asked for it
 python3 tools/voice.py make lines.json          every line -> voice/, joined to voice.mp3, times in voice.json
 lines.json: [{"who": "nuri", "say": "...", "at": 1.5}, {"who": "bhoba", "say": "...", "gap": 0.4}]   at = second in the film, or gap = pause after the line before
 Add pitch=3 to try or set for a child's voice: 3 half tones higher, same speed, no extra credits. Between -4 and 6 sounds natural.
@@ -45,8 +46,10 @@ if __name__=='__main__':
             if w in s.lower():print(s)
     elif c=='try' and len(sys.argv)>4:
         known(sys.argv[2]);f=speak(' '.join(sys.argv[4:]),{'voice':sys.argv[3]});p=PITCH[0] if PITCH else 0;o=f'voice/try_{sys.argv[2]}_{sys.argv[3][:8]}'+(f'_p{p:g}' if p else '')+'.mp3';run(['-v','error','-y','-i',f,*shift(p),'-b:a','128k',o]);print(o)
-    elif c=='set' and len(sys.argv)>4:
-        i=sys.argv[2];known(i);v=voices();old=v.get(i,{}).get('voice');v[i]={**v.get(i,{}),'voice':sys.argv[3],'model':v.get(i,{}).get('model','eleven_v3'),'pitch':PITCH[0] if PITCH else 0,'said':' '.join(sys.argv[4:]),'when':datetime.date.today().isoformat()};json.dump(v,open(VF,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(i,':',old or 'no voice','->',sys.argv[3])
+    elif c in('set','change') and len(sys.argv)>4:
+        i=sys.argv[2];known(i);v=voices();old=v.get(i,{}).get('voice');new=[sys.argv[3],PITCH[0] if PITCH else 0]
+        if c=='set' and old and [old,v[i].get('pitch',0)]!=new:sys.exit(f'{i} already has a locked voice, chosen with: "{v[i].get("said")}". Only when the person asked for another one: voice.py change ...')
+        v[i]={**v.get(i,{}),'voice':sys.argv[3],'model':v.get(i,{}).get('model','eleven_v3'),'pitch':PITCH[0] if PITCH else 0,'said':' '.join(sys.argv[4:]),'when':datetime.date.today().isoformat()};json.dump(v,open(VF,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(i,':',old or 'no voice','->',sys.argv[3])
     elif c=='make' and len(sys.argv)>2:
         L=json.load(open(sys.argv[2],encoding='utf-8'));v=voices();miss=sorted({l['who'] for l in L}-set(v))
         if miss:sys.exit('no voice chosen for: '+', '.join(miss))

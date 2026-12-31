@@ -14,6 +14,7 @@ Ten characters are approved and permanent: রহিম মিস্ত্রি
 
 - When the person tells a story with these people, use them as they are, in every film. No new design sheet and no new yes is needed for the cast; go straight to the story plan. Never remodel, restyle or "improve" one, and never let another file or tool redraw them.
 - Before the first render of a film with only masters: `python3 tools/lock.py approve "master cast, approved earlier"`. New product or new person in the film? That part still needs its own sheet and yes.
+- Their voices are permanent too: `template/voices.json`, spoken with `tools/voice.py` (ElevenLabs, see `references/sound.md`). Use the same voice in every film; another one only when the person asks (`voice.py change`). Show the lines and the number of letters before speaking a whole story: it costs their credits.
 - Someone new for a story: add an entry to `cast`, show the sheet, get the yes. Then `lock.py master "their words"` if they should become permanent.
 - Asked to change a master (other shirt for one film counts)? Ask whether it is for this film or for good. For one film: copy the entry under a new id, such as `rahim_eid`. For good: change it, show the sheet, `lock.py master "their words"`, and give them the updated skill, because this copy is where the next film starts.
 

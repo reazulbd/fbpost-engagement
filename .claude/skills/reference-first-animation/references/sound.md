@@ -1,7 +1,7 @@
 # Sound
 
 ## Voices with ElevenLabs
-`tools/voice.py` (its first lines explain every command) speaks the lines of a story, one fixed voice per character, and gives the times for `speak`. Order: `list`, `try` a short sample of two or three voices, the person listens and picks (you cannot hear them), `set` with their words, then `make lines.json`. Credits are the person's money: samples of one sentence first, the whole story only after a yes. A chosen voice in `voices.json` changes only when the person asks. The key is a network secret for `api.elevenlabs.io`, never in a file or in the chat. Without a key, use the MP3s the person sends.
+`tools/voice.py` (its first lines explain every command) speaks the lines of a story, one fixed voice per character, and gives the times for `speak`. Order: `list`, `try` a short sample of two or three voices, the person listens and picks (you cannot hear them), `set` with their words, then `make lines.json`. Credits are the person's money: samples of one sentence first, the whole story only after a yes. A chosen voice in `voices.json` changes only when the person asks (`change`). `pitch` makes a child or an older voice out of an adult one. On the free plan only the default voices work, library voices answer 402. The key is a network secret for `api.elevenlabs.io`, never in a file or in the chat. Without a key, use the MP3s the person sends.
 
 ## Music and effects
 
