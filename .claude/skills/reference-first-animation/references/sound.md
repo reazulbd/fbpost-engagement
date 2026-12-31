@@ -23,6 +23,9 @@
 | `thud`, `boom` | landing (use both) | |
 | `pop`, `pops` | words, accessories, badges | pitch; `pops`: pitch, count |
 | `ding` | success, sparkle | pitch, length |
+| `plop` | something small falls into water | |
+| `ripple` | water lapping, quiet | length |
+| `ektara` | one plucked string | note (50, 55, 57 fit the night chords), length |
 | `click` | buttons, plugs, snapping shut | |
 | `riser` | build-up before a reveal | length |
 | `motor`, `servo` | machines, things turning | length, pitch |
@@ -34,3 +37,5 @@ An effect belongs to something visible, on its exact frame: a landing at 0.42 s 
 The script prints the levels while the voice speaks. Music and effects should be at least 11 dB below the voice. You cannot hear the result, so tell the person to listen once before posting.
 
 Use a song only when the person has the rights to use it in an ad.
+
+`music_level` in `cues.json` makes all music louder or softer (1 = normal). Under a voice aim for 13 to 16 dB below it: quieter than 18 dB is lost on a phone.

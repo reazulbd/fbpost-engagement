@@ -22,6 +22,10 @@ export const POSES = {
   sing: { armR: [6, 40, 12, 96, 0, 0.8], armL: [30, 78, -70, 88, 0, -0.05], headPitch: -8, headTilt: 7, sway: 2 },
   lean: { armR: [14, 14, 0, 14, 0, 0.8], armL: [6, 12, 0, 16, 0, 0.3], sway: -1.5 },
   hold: { armL: [36, 8, 22, 74, 0, 0.35], armR: [36, 8, 22, 74, 0, 0.35] },
+  /* throwing something with the right hand: lift, wind up, let go */ beckon: { armR: [82, 12, 0, 46, -10, 0], armL: [12, 16, 0, 24, 0, 0.2], lean: 5, headPitch: 9 },
+  windup: { armR: [148, 34, 0, 82, 0, 0.8], armL: [34, 22, 0, 30, 0, 0.2], lean: -7, twist: -20, headPitch: 6 },
+  toss: { armR: [92, 8, 0, 12, 0, 0], armL: [-14, 18, 0, 20, 0, 0.2], lean: 13, twist: 16, headPitch: 6 },
+  pointUp: { armR: [138, 16, 0, 8, 0, 0.35], lean: -5, headPitch: -20 },
   explain: { armL: [34, 26, -25, 72, -10, 0], armR: [30, 20, -10, 60, 0, 0.1], headTilt: 4 },
 } satisfies Record<string, Part>;
 /** face only */

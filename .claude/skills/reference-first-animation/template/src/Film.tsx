@@ -11,8 +11,10 @@ import { buildProduct } from './product';
 import { buildCharacter } from './character';
 import { act, alive, talk, walk } from './acting';
 import { CAST, DESIGN, nameOf } from './design';
+import { mk, M, hash } from './kit3d';
+import * as THREE from 'three';
 import { BRAND, FPS, W, HT } from './config';
-import { SCENES, Actor, TITLES, ORDER } from './timeline';
+import { SCENES, Actor, TITLES, ORDER, MOONFALL as MF } from './timeline';
 import { INK, HOT, RED, GRAD, WHITE, Y, p, lerp, io, oE, sm, spring, soft, f, Line, WhatsApp } from './ui';
 
 /** light and time of day. `day` is the soft product light, `sun` the open sky, `indoor` a room by day, `lamp` a room in the evening */
@@ -33,7 +35,11 @@ const play = (a: Actor, t: number, i: number, floor: number) => { const c = stag
   if (a.walk) { const [tx, tz, t0, sp] = a.walk, d = Math.hypot(tx - x, tz - z), dur = d / sp, q = Math.max(0, Math.min(dur, t - t0)), going = Math.min(1, (dur - q) / 0.28), k = (q * sp) / d, way = Math.atan2(tx - x, tz - z), e = io(p(t, t0 + dur - 0.2, 0.5)); if (going > 0) f = walk(f, q, sp, c.height * 0.25, going); x += (tx - x) * k; z += (tz - z) * k; ry = way + (((ry - way + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * e; }
   c.root.visible = true; c.root.position.set(x, floor, z); c.root.rotation.y = ry; c.root.updateMatrixWorld(true); c.pose(f); for (const h of Object.values(c.held) as any[]) h.burn?.(t); };
 
-const draw = (t: number) => { const s = stage(), sc = sceneAt(t), last = sc.cam[sc.cam.length - 1]; s.clear(); s.setLook(LOOKS[sc.look]); const set = s.place(sc.set, sc.look); wind.value = t; set.traffic?.(sc.traffic ?? 'far'); (sc.actors ?? []).forEach((a, i) => play(a, t, i, set.floor)); set.tick(t);
+/** the pebble: in the hand, through the air, into the reflected moon, and the drops it throws up */
+let peb: any; const pebble = (t: number, a: Actor | undefined, i: number, floor: number) => { if (!MF) return; const s = stage(); if (!peb) { peb = { st: mk(new THREE.SphereGeometry(2.6, 18, 14), M('#a9a49c', 0.7), s.scene), dr: Array.from({ length: 34 }, () => mk(new THREE.SphereGeometry(1, 12, 10), M('#f4f8ff', 0.08, 0, { clearcoat: 1, emissive: '#dce8ff', emissiveIntensity: 0.8 }), s.scene)) }; peb.st.scale.set(1.2, 0.8, 1); }
+  const hand = (x: number) => { play(a!, x, i, floor); const c = s.actor(a!.who); c.root.updateMatrixWorld(true); return c.handR.getWorldPosition(new THREE.Vector3()); }; const q = (t - MF.go) / (MF.hit - MF.go); peb.st.visible = !!a && t > MF.take && q < 1; if (peb.st.visible) { if (q <= 0) peb.st.position.copy(hand(t)); else { const h = hand(MF.go); play(a!, t, i, floor); peb.st.position.set(h.x + (MF.at[0] - h.x) * q, h.y * (1 - q) + 95 * 4 * q * (1 - q) * 0.62, h.z + (MF.at[1] - h.z) * q); peb.st.rotation.set(q * 9, q * 5, 0); } }
+  const u = t - MF.hit; peb.dr.forEach((d: any, k: number) => { const an = hash(k * 3.1) * 6.283, v = 30 + 95 * hash(k * 5.7), up = 110 + 150 * hash(k * 2.3), y = up * u - 330 * u * u; d.visible = u > 0 && y > -1; const r = (0.6 + 1.3 * hash(k * 9.1)) * Math.max(0.3, 1 - u * 0.6); d.scale.set(r, r * 1.25, r); d.position.set(MF.at[0] + Math.cos(an) * v * u, y, MF.at[1] + Math.sin(an) * v * u); }); };
+const draw = (t: number) => { const s = stage(), sc = sceneAt(t), last = sc.cam[sc.cam.length - 1]; s.clear(); s.setLook(LOOKS[sc.look]); const set = s.place(sc.set, sc.look); wind.value = t; set.traffic?.(sc.traffic ?? 'far'); set.ghat?.(sc.ghat ?? false); (sc.actors ?? []).forEach((a, i) => play(a, t, i, set.floor)); { const k = (sc.actors ?? []).findIndex((a) => a.who === MF?.who); pebble(t, sc.throws ? sc.actors![k] : undefined, k, set.floor); } set.tick(t);
   if (sc.product) { const o = s.product().root; o.visible = true; o.position.set(0, drop(t - sc.from), 0); o.rotation.y = lerp(-5.4, -0.2, 1 - (1 - p(t, sc.from, 1.4)) ** 3); }
   let key = spline(sc.cam, t); const f = sc.follow && (sc.actors ?? []).find((a) => a.who === sc.follow); if (f) { const [fx, fz] = where(f, t); key[4] += fx; key[6] += fz; } if (sc.handheld) key = handheld(key, t, sc.handheld); s.aim(key); const L = sc.light ?? (f || sc.look === 'sun' || sc.look === 'golden' ? [key[4], key[5] * 0.6, key[6] - 60, Math.max(260, Math.min(900, last[3]))] : [last[4], last[5] * 0.6, last[6], Math.min(700, last[3] * 0.75)]); s.light(L[0], L[1], L[2], L[3]); s.dof.m.uniforms.edge.value = DESIGN.look?.outline ?? 0; s.render(t); };
 let loading: Promise<any>; /** fonts and logo, once */

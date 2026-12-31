@@ -60,3 +60,8 @@ The grading runs last: `lift` (shadows), `gamma` (middle), `gain` (highlights) e
 - One look per scene, the same look for all shots of that scene.
 - For a product, `sat` 1 and `gain` 1, 1, 1: grading must not change its colour.
 - `look.outline` in `design.json`: 0 none, 1.5 to 2.5 a drawn dark outline for a comic style. It is part of the design, so ask first.
+
+## River extras
+- `ghat: true` in a scene shows a bamboo landing behind the bow, with the boat tied to it.
+- `MOONFALL` in `timeline.ts` puts a round moon on the water that a pebble breaks and that heals again: `{ who: 'nuri', at: [-6, 200], r: 30, take: 11, go: 12.6, hit: 13.3, heal: [19.5, 24.3] }`. Give the scenes of the throw `throws: true`. The thrower acts `windup`, then `toss` 0.15 s before `go`. The moon always turns its round face to the camera; keep it out of the subtitle area (y above 1050) and look down at it with 30 to 35 degrees for a close shot. Night only.
+- Sounds for it: `plop` at `hit`, `ripple` under the quiet moment, `ektara` when Bhoba plucks. Stop the music about a second before the pebble hits: the silence makes the moment.

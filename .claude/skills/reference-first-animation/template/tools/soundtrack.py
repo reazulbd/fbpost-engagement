@@ -2,6 +2,7 @@
 Everything is synthesised here, so there is no licence to clear. Music and effects step back while the voice speaks.
 cues.json: {"end": 15, "mood": "day" | "night",
   "music": [["light", from, to], ["groove", from, to], ["full", from, to], ["final", at]],   light = marimba, groove = drums and bass, full = with melody
+  "music_level": 1.8,   optional: louder or softer music, 1 = normal
   "fx": [["name", seconds, volume, left-right -1..1, arguments...]]}   names: see FX below"""
 import json,os,wave,numpy as np
 from scipy.signal import butter,sosfilt
@@ -80,7 +81,15 @@ def crackle(d=1.,rate=15):
     for i in range(int(d*rate)):
         k=int((i/rate+rng.uniform(0,.03))*SR);c=snip();o[k:k+len(c)]+=c
     return o
-FX=dict(whoosh=whoosh,boom=boom,pop=popx,pops=chirp,ding=ding,click=click,zap=zapx,riser=riser,thud=stone,servo=servo,buzz=buzz,hiss=hiss,hum=hum,motor=motor,crackle=crackle)
+def plop(): # a pebble falls into still water: a small slap, then a bubble whose note climbs
+    x=T(.45);f=330+520*(x/.16).clip(0,1)**1.6;b=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-15*x)*np.minimum(1,x*90);return .35*filt(nz(.45),[700,5000],'band')*np.exp(-42*x)+b+.35*np.pad(b,(int(.13*SR),0))[:len(b)]
+def ektara(n=50,d=1.6): # one plucked gut string on a gourd
+    p=int(SR/m(float(n)));y=np.zeros(int(d*SR));y[:p]=filt(rng.uniform(-1,1,p),2600)
+    for i in range(p+1,len(y)): y[i]+=.4985*(y[i-p]+y[i-p-1])
+    return filt(y/np.abs(y).max(),[70,3200],'band')*np.minimum(1,(d-T(d))*6)*1.4
+def ripple(d=2.5): # water lapping at the boat
+    x=T(d);return filt(nz(d),[350,1500],'band')*(.35+.65*np.sin(np.pi*x*1.1+.4)**2)*np.sin(np.pi*x/d)*.5
+FX=dict(plop=plop,ektara=ektara,ripple=ripple,whoosh=whoosh,boom=boom,pop=popx,pops=chirp,ding=ding,click=click,zap=zapx,riser=riser,thud=stone,servo=servo,buzz=buzz,hiss=hiss,hum=hum,motor=motor,crackle=crackle)
 for kind,*a in Q.get('music',[]):
     k0=round(a[0]/B);k1=round(min(a[1],END)/B) if len(a)>1 else 0
     if kind=='light':
@@ -102,7 +111,7 @@ if os.path.exists('voice48.wav'):
     if len(V)>N: raise SystemExit(f'the voice is {len(V)/SR:.1f} s but the film ends at {END} s')
     V=filt(np.pad(V,(0,N-len(V))),80,'high');V/=np.sqrt((V[np.abs(V)>.01]**2).mean());V=np.tanh(V*.19*1.6)/1.6*1.05
     env=np.sqrt(np.convolve(V**2,np.ones(2400)/2400,'same'));env=filt((env>.02).astype(float),5,'low',1).clip(0,1)
-gm=.4*(1-.62*env);gs=.36*(1-.42*env);out=[]
+gm=.4*Q.get('music_level',1)*(1-.62*env);gs=.36*(1-.42*env);out=[]
 for a,s in((L,SL),(R,SRr)):
     y=V*1.25+a[:N]*gm+s[:N]*gs;y[:96]*=np.linspace(0,1,96);y[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR));out.append(np.tanh(y*1.05))
 on=env>.8;db=lambda z:round(float(20*np.log10(np.sqrt((z**2).mean())+1e-9)),1)

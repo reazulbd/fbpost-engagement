@@ -1,12 +1,15 @@
 // The film as data. Times are seconds from the start; with a voiceover, take them from words.json.
 import { Key, } from './acting';
 import { CAST } from './design';
+import type { Moonfall } from './sets';
 import type { SETS } from './sets';
 import type { LOOKS } from './Film';
 type Id = keyof typeof CAST;
 /** x, z = place on the floor, turn = degrees (0 looks at +z, 90 looks to the right), walk = [to x, to z, start time, cm per second] */
 export type Actor = { who: Id; x: number; z: number; turn: number; act: Key[]; walk?: [number, number, number, number]; speak?: number[][]; sit?: boolean };
-export type SceneRow = { id: string; from: number; set: keyof typeof SETS; look: keyof typeof LOOKS; cam: number[][]; /** the camera walks with this actor: write the rows as if they stood at 0, 0 */ follow?: Id; /** city only: 'far' (default), 'all' = vehicles also pass in front of the camera, 'none' */ traffic?: 'far' | 'all' | 'none'; /** 1 = calm hand, 3 = running */ handheld?: number; light?: number[]; actors?: Actor[]; product?: boolean };
+export type SceneRow = { id: string; from: number; set: keyof typeof SETS; look: keyof typeof LOOKS; cam: number[][]; /** the camera walks with this actor: write the rows as if they stood at 0, 0 */ follow?: Id; /** city only: 'far' (default), 'all' = vehicles also pass in front of the camera, 'none' */ traffic?: 'far' | 'all' | 'none'; /** 1 = calm hand, 3 = running */ handheld?: number; light?: number[]; actors?: Actor[]; product?: boolean; /** river: show the bamboo landing */ ghat?: boolean; /** the pebble of MOONFALL is thrown in this scene */ throws?: boolean };
+/** round moon in the river that a pebble breaks and that heals again, see references/places.md. undefined = plain river */
+export const MOONFALL: Moonfall | undefined = undefined as Moonfall | undefined;
 export const END = 14;
 // cam: rows [time, azimuth, elevation, distance, target x, y, z, picture shift down (px), blur, lens zoom, roll], or a ready move from camera.ts:
 //   cam: cam.zoomIn(4, 7, { at: [30, 60], h: 168, from: 'full', to: 'face' }). One move per scene. All rows of a scene have the same length.
