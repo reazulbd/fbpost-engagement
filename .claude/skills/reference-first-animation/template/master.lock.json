@@ -73,7 +73,7 @@
   "cast.jomila.face.brow": 0.85,
   "cast.jomila.face.eyes": 0.96,
   "cast.jomila.face.lips": 0.85,
-  "cast.jomila.face.lipColor": "#96463e",
+  "cast.jomila.face.lipColor": "#b85a56",
   "cast.jomila.hair.style": "bun",
   "cast.jomila.hair.color": "#2a2220",
   "cast.jomila.hair.grey": 0.62,
@@ -151,7 +151,7 @@
   "cast.shiuli.face.eyeTilt": 0.25,
   "cast.shiuli.face.brow": 0.9,
   "cast.shiuli.face.lips": 1.15,
-  "cast.shiuli.face.lipColor": "#b5484c",
+  "cast.shiuli.face.lipColor": "#cf5a66",
   "cast.shiuli.face.blush": 0.6,
   "cast.shiuli.face.wrinkles": 0,
   "cast.shiuli.hair.style": "braid",
@@ -362,7 +362,7 @@
   "cast.nuri.face.wideEyes": 1.4,
   "cast.nuri.face.brow": 0.8,
   "cast.nuri.face.lips": 0.95,
-  "cast.nuri.face.lipColor": "#b0554f",
+  "cast.nuri.face.lipColor": "#cf6468",
   "cast.nuri.face.blush": 0.75,
   "cast.nuri.face.wrinkles": 0,
   "cast.nuri.hair.style": "twobraids",
@@ -420,8 +420,8 @@
   "cast.salma.wear.feet": "shoes",
   "cast.salma.wear.feetColor": "#5a3a2a",
   "cast.salma.extras[]": "[{\"kind\": \"hijab\", \"color\": \"#3c6e8a\"}, {\"kind\": \"stethoscope\"}]",
-  "file src/character.ts": "57abae468c400437",
-  "file src/head.ts": "054e7cc6ddc0d428",
+  "file src/character.ts": "daae9ac8d7741980",
+  "file src/head.ts": "be2bc50fca10d6b0",
   "file src/hair.ts": "5a73f1fcce7c5a3e",
   "file src/cloth.ts": "76841f7afaf9614e",
   "file src/props.ts": "506c30d2b7f26b39"
@@ -430,6 +430,10 @@
   {
    "when": "2026-12-31T06:20",
    "said": "এগুলোকে গল্পের জন্য মাস্টার চরিত্র হিসেবে রাখবো"
+  },
+  {
+   "when": "2026-12-31T08:10",
+   "said": "হ্যা, এগুলোই মাস্টার চরিত্র হিসেবে লক করো"
   }
  ]
 }
