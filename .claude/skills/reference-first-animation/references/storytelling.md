@@ -53,3 +53,8 @@ Read the frames from `refs.py`. Note the time of each main pose, not each frame,
 - `blur` 8 to 14 for close shots. The logo stays in focus and readable for at least 1.5 s, never mirrored or cut off.
 - Fast turn, sudden slow, stop on the logo: once per film.
 - No effect the product does not have.
+
+## Small checks before the final render
+- Subtitle over bright or yellow clothes: add `shade: true` to that title, a soft dark cloud behind the words.
+- A blink can fall exactly on a big-eyed moment. Look at the first half second after every close-up cut; `stare: [from, to]` on the actor holds the eyes open.
+- Fixing one shot does not need the whole film again: `RANGE=459-542 OUT=fix.mp4 node tools/run.mjs render`, then put it in place with ffmpeg.

@@ -6,7 +6,7 @@ import type { SETS } from './sets';
 import type { LOOKS } from './Film';
 type Id = keyof typeof CAST;
 /** x, z = place on the floor, turn = degrees (0 looks at +z, 90 looks to the right), walk = [to x, to z, start time, cm per second] */
-export type Actor = { who: Id; x: number; z: number; turn: number; act: Key[]; walk?: [number, number, number, number]; speak?: number[][]; sit?: boolean };
+export type Actor = { who: Id; x: number; z: number; turn: number; act: Key[]; walk?: [number, number, number, number]; /** no blinking between these seconds: for a big-eyed moment */ stare?: number[]; speak?: number[][]; sit?: boolean };
 export type SceneRow = { id: string; from: number; set: keyof typeof SETS; look: keyof typeof LOOKS; cam: number[][]; /** the camera walks with this actor: write the rows as if they stood at 0, 0 */ follow?: Id; /** city only: 'far' (default), 'all' = vehicles also pass in front of the camera, 'none' */ traffic?: 'far' | 'all' | 'none'; /** 1 = calm hand, 3 = running */ handheld?: number; light?: number[]; actors?: Actor[]; product?: boolean; /** river: show the bamboo landing */ ghat?: boolean; /** the pebble of MOONFALL is thrown in this scene */ throws?: boolean };
 /** round moon in the river that a pebble breaks and that heals again, see references/places.md. undefined = plain river */
 export const MOONFALL: Moonfall | undefined = undefined as Moonfall | undefined;
@@ -20,7 +20,7 @@ export const SCENES: SceneRow[] = [
   { id: 'bazar', from: 10.6, set: 'bazar', look: 'dusk', cam: [[10.6, -10, 5, 700, 0, 120, -60, 0, 2], [14, 0, 5, 620, 4, 115, -50, 0, 2]], actors: [{ who: 'shiuli', x: 6, z: -20, turn: -30, act: [{ t: 10.6, pose: 'explain', face: 'happy' }] }, { who: 'moti', x: -88, z: -30, turn: 25, act: [{ t: 10.6, pose: 'lean', face: 'neutral' }] }, { who: 'bablu', x: 330, z: 40, turn: -80, walk: [92, 30, 10.6, 130], act: [{ t: 10.6, pose: 'stand', face: 'happy' }, { t: 12.6, pose: 'cheer', face: 'laugh' }] }] },
 ];
 // Titles: s = words (* = highlighted), a / b = on / off, at = when each word is spoken, y = px at 1350 high, z = size. `{id}` becomes the character's name
-export type Title = { s: string; a: number; b: number; y: number; z: number; at?: number[]; red?: boolean };
+export type Title = { s: string; a: number; b: number; y: number; z: number; at?: number[]; red?: boolean; /** soft dark cloud behind the line, for text on bright clothes or walls */ shade?: boolean };
 export const TITLES: Title[] = [
   { s: '*{tota}', a: 1.2, b: 3.4, y: 1040, z: 64 }, { s: '*{gofur}', a: 5, b: 7.8, y: 1040, z: 64 }, { s: '*{shiuli}, *{moti}', a: 11, b: 13.8, y: 1040, z: 60 },
 ];

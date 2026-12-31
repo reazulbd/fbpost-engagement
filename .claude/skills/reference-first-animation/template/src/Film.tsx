@@ -31,7 +31,7 @@ export const drop = (q: number, H = 70) => { const a = 0.42, b = 0.26, c = 0.14;
 
 /** where the actor is now, for a camera that follows */
 const where = (a: Actor, t: number): [number, number] => { if (!a.walk) return [a.x, a.z]; const [tx, tz, t0, sp] = a.walk, k = Math.max(0, Math.min(1, ((t - t0) * sp) / Math.hypot(tx - a.x, tz - a.z))); return [a.x + (tx - a.x) * k, a.z + (tz - a.z) * k]; };
-const play = (a: Actor, t: number, i: number, floor: number) => { const c = stage().actor(a.who), D = Math.PI / 180; let f = talk(alive(act(a.act, t), t, i + 1), t, a.speak ?? []), x = a.x, z = a.z, ry = a.turn * D;
+const play = (a: Actor, t: number, i: number, floor: number) => { const c = stage().actor(a.who), D = Math.PI / 180; const base = act(a.act, t), live = alive(base, t, i + 1); if (a.stare && t >= a.stare[0] && t <= a.stare[1]) { live.lidL = base.lidL; live.lidR = base.lidR; } let f = talk(live, t, a.speak ?? []), x = a.x, z = a.z, ry = a.turn * D;
   if (a.walk) { const [tx, tz, t0, sp] = a.walk, d = Math.hypot(tx - x, tz - z), dur = d / sp, q = Math.max(0, Math.min(dur, t - t0)), going = Math.min(1, (dur - q) / 0.28), k = (q * sp) / d, way = Math.atan2(tx - x, tz - z), e = io(p(t, t0 + dur - 0.2, 0.5)); if (going > 0) f = walk(f, q, sp, c.height * 0.25, going); x += (tx - x) * k; z += (tz - z) * k; ry = way + (((ry - way + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * e; }
   c.root.visible = true; c.root.position.set(x, floor, z); c.root.rotation.y = ry; c.root.updateMatrixWorld(true); c.pose(f); for (const h of Object.values(c.held) as any[]) h.burn?.(t); };
 
