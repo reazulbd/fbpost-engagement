@@ -76,5 +76,17 @@ The grading runs last: `lift` (shadows), `gamma` (middle), `gain` (highlights) e
 `set: 'dhenki'`: a yard at night with the wooden rice pounder. `state: [[t, first], ...]` holds the second of the first knock; then one knock every 1.15 s (`BEAT`). The woman is a master with `x: 150, z: 9, turn: -90, foot: tread, act: [{ t: 0, pose: 'hold', face: 'neutral', more: { lean: 4, headPitch: 10 } }]`, filmed from behind (azimuth 30 to 40). Put the sound `dhenki` at `first + k * 1.15`.
 The whole film "Shailkupa Shahi Mosque, part 1" (9:16, 146 s) is in `template/films/shahi-part1/`: shots, subtitles, sound and the spoken lines. Start part 2 from it: copy `timeline.ts` over `src/timeline.ts`, `cues.json` to the top folder, and set `FPS = 24` in `src/config.ts`.
 
+## The old mosque, its surroundings and its history (`history.ts`)
+| Set | `state` row | What it shows |
+|---|---|---|
+| `peel` | `[t, k]`: 0 painted mosque of today, 1 bare brick of about 1520 | a plane sweeps across and turns one into the other, both ways. Also holds the walled shrine on the east side: camera at azimuth -78 to -94, target about -2100, 160, -1000 |
+| `finished` | `[t, lift, mihrabs, vines, repair, measure]` | the brick mosque in its clearing. `lift` in cm raises the roof (1900 = out of sight), `mihrabs` 0 to 3 lights them one by one (middle one last), `vines` 0 to 1 overgrows it, `repair` 1 brings scaffold and villagers (with `vines` going down), `measure` 1 shows the "5 feet" arrow on the wall: needs the roof off |
+| `land` | `[t, k]`: 0 to 1 a bright line runs around the given fields | wide view from above, built at a quarter of the size: camera distance 1300 to 2700 |
+| `museum` | none | three pieces of terracotta in a glass case, look `lamp` |
+
+Brick glows orange in the look `golden`; film the brick mosque in `sun`. A running year: `COUNTS` in `timeline.ts`.
+The whole film "part 2" (117 s) is in `template/films/shahi-part2/`, started the same way as part 1.
+Guessed, so tell the person: the shrine, the shape of the pillars and mihrabs, the museum room and its pieces, the fields and their border, the overgrown state, the repair.
+
 ## Shahi mosque: what is known and what is a guess
 Seen in the photos: the long side with gate, door and two windows, the four tall and two small minarets, name board, domes. Size and the six domes: Banglapedia. Guessed: the front side's middle, the back, the opposite side, the roof. The words on the board are only strokes until the person sends the text. `place.modern(false)` hides air conditioners, grey wall and bamboo shade. The coloured plaster and the front hall are later additions, so do not show this building as the one from the 1520s.

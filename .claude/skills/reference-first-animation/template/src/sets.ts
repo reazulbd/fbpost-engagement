@@ -13,6 +13,7 @@ import { buildHaat, buildCity } from './outside';
 import { buildShahi } from './shahi';
 import { buildMap } from './map';
 import { buildWork } from './build';
+import { buildPeel, buildFinished, buildLand, buildMuseum } from './history';
 import { buildPast, buildDhenki } from './old';
 import { buildHome, buildHut, buildKitchen } from './inside';
 
@@ -88,4 +89,4 @@ const buildBazar = (day = false): Place => { const g = new THREE.Group(); if (da
 
 const buildRoomSet = (): Place => { const r = buildRoom(); r.bin.visible = false; return { ...r, floor: FY + 1.5, tick: () => {} }; };
 /** every place by name; use the name as `set` in timeline.ts */
-export const SETS: Record<'river' | 'yard' | 'bazar' | 'haat' | 'city' | 'home' | 'hut' | 'kitchen' | 'room' | 'shahi' | 'map' | 'work' | 'past' | 'dhenki', (day: boolean) => Place> = { river: buildRiver, yard: buildYard, bazar: buildBazar, haat: buildHaat, city: buildCity, home: buildHome, hut: buildHut, kitchen: buildKitchen, room: buildRoomSet, shahi: buildShahi, map: buildMap, work: buildWork, past: buildPast, dhenki: buildDhenki };
+export const SETS: Record<'river' | 'yard' | 'bazar' | 'haat' | 'city' | 'home' | 'hut' | 'kitchen' | 'room' | 'shahi' | 'map' | 'work' | 'past' | 'dhenki' | 'peel' | 'finished' | 'land' | 'museum', (day: boolean) => Place> = { river: buildRiver, yard: buildYard, bazar: buildBazar, haat: buildHaat, city: buildCity, home: buildHome, hut: buildHut, kitchen: buildKitchen, room: buildRoomSet, shahi: buildShahi, map: buildMap, work: buildWork, past: buildPast, dhenki: buildDhenki, peel: buildPeel, finished: buildFinished, land: buildLand, museum: buildMuseum };

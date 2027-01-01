@@ -10,6 +10,8 @@ export type Actor = { who: Id; x: number; z: number; turn: number; act: Key[]; w
 export type SceneRow = { id: string; from: number; set: keyof typeof SETS; look: keyof typeof LOOKS; cam: number[][]; /** the camera walks with this actor: write the rows as if they stood at 0, 0 */ follow?: Id; /** city only: 'far' (default), 'all' = vehicles also pass in front of the camera, 'none' */ traffic?: 'far' | 'all' | 'none'; /** 1 = calm hand, 3 = running */ handheld?: number; light?: number[]; actors?: Actor[]; product?: boolean; /** river: show the bamboo landing */ ghat?: boolean; /** map and work: rows [time, state 0..10], see map.ts and build.ts */ state?: number[][]; /** the pebble of MOONFALL is thrown in this scene */ throws?: boolean };
 /** round moon in the river that a pebble breaks and that heals again, see references/places.md. undefined = plain river */
 export const MOONFALL: Moonfall | undefined = undefined as Moonfall | undefined;
+/** a big number that runs, e.g. a year: from a to b (seconds), stays until c; `note` = small line above it. Example: { a: 21, b: 24.1, c: 25.2, from: 2027, to: 1520, y: 150, z: 200, note: 'আনুমানিক' } */
+export const COUNTS: { a: number; b: number; c: number; from: number; to: number; y: number; z: number; note?: string }[] = [];
 export const END = 14;
 // cam: rows [time, azimuth, elevation, distance, target x, y, z, picture shift down (px), blur, lens zoom, roll], or a ready move from camera.ts:
 //   cam: cam.zoomIn(4, 7, { at: [30, 60], h: 168, from: 'full', to: 'face' }). One move per scene. All rows of a scene have the same length.

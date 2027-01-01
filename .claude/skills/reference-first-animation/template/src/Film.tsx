@@ -14,7 +14,7 @@ import { CAST, DESIGN, nameOf } from './design';
 import { mk, M, hash } from './kit3d';
 import * as THREE from 'three';
 import { BRAND, FPS, W, HT } from './config';
-import { SCENES, Actor, TITLES, ORDER, MOONFALL as MF } from './timeline';
+import { SCENES, Actor, TITLES, COUNTS, ORDER, MOONFALL as MF } from './timeline';
 import { INK, HOT, RED, GRAD, WHITE, Y, p, lerp, io, oE, sm, spring, soft, f, Line, WhatsApp } from './ui';
 
 /** light and time of day. `day` is the soft product light, `sun` the open sky, `indoor` a room by day, `lamp` a room in the evening */
@@ -66,5 +66,6 @@ export const Film: React.FC = () => {
     {/* a soft veil behind the titles, only while there is one so they stay readable on any picture */}
     <div style={{ position: 'absolute', inset: 0, opacity: veil, background: `linear-gradient(180deg, rgba(${v},.66) 0%, rgba(${v},.42) 17%, rgba(${v},0) 34%, rgba(${v},0) 66%, rgba(${v},.6) 100%)` }} />
     {TITLES.map((q, i) => <Line key={i} t={t} {...q} s={q.s.replace(/\{(\w+)\}/g, (_, id) => nameOf(id).replace(/ /g, '\u00a0'))} hi={q.red ? RED : dark || q.white ? '#FFC93C' : HOT} c={dark || q.white ? WHITE : INK} />)}
+    {COUNTS.map((q, i) => { if (t < q.a || t > q.c) return null; const u = p(t, q.a + 0.15, q.b - q.a - 0.15), k = 1 - (1 - u) ** 3, n = String(Math.round(q.from + (q.to - q.from) * k)).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]), o = sm(p(t, q.a, 0.2)) * (1 - sm(p(t, q.c - 0.25, 0.25))), hit = 1 + 0.16 * Math.exp(-Math.max(0, t - q.b) * 7) * (t >= q.b ? 1 : 0), sh = '0 6px 34px rgba(6,10,26,.9), 0 0 12px rgba(6,10,26,.8)'; return <div key={'c' + i} style={{ position: 'absolute', left: 0, right: 0, top: Y(q.y), textAlign: 'center', opacity: o }}>{q.note && <div style={{ ...f(54, WHITE), textShadow: sh, opacity: sm(p(t, q.b, 0.3)) }}>{q.note}</div>}<div style={{ ...f(q.z, '#FFC93C'), textShadow: sh, transform: `scale(${hit})`, lineHeight: 1.05, filter: t < q.b ? `blur(${3 * (1 - u)}px)` : undefined }}>{n}</div></div>; })}
     {t < E || !BRAND.order ? BRAND.first && <div style={{ ...row(0), top: undefined, bottom: Y(28) }}><Name z={36} /></div> : <Order t={t} />}
   </AbsoluteFill>; };
