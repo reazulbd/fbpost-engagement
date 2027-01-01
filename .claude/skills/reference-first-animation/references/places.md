@@ -7,6 +7,7 @@
 |---|---|---|---|
 | `haat` | village market: banyan with a round seat, stalls under cloth, vegetables, spices, fish, cloth, clay pots, tea stall, van cart, palms, bamboo | trade, gossip, comedy, village life | -250 to 250, -120 to 250 |
 | `yard` | mud house with straw roof, veranda, path, grass, banana, flowers, haystack, fence; fireflies at night | village, family, ghost story | -40 to 80, -200 to 250 |
+| `shahi` | Shailkupa Shahi Mosque (Jhenaidah) as it looks today, from the person's photos; day, late afternoon, night. Cameras: `npm run sheet -- shahi` with `FORMAT=16:9` | history, documentary | -400 to 700, -100 to 400 |
 | `river` | boat with woven hood, palms, water; moon and lantern at night | travel, mystery, fishing | on the boat: -20 to 200, -20 to 20 |
 | `city` | flats with balconies and washing, shops, pavement, flame trees, wires, rickshaw; cars, auto rickshaws and a bus drive by | town, work, getting lost | pavement: any x, -290 to -185; the floor is 16 cm up. The road is traffic: nobody stands there. `traffic: 'none'` in the scene empties the road for dialogue, `'all'` adds the lane in front of the camera |
 | `bazar` | six shops with shutters and awnings, bulbs, bench, fruit | small town, comedy, trade | -400 to 400, -100 to 200 |
@@ -65,3 +66,6 @@ The grading runs last: `lift` (shadows), `gamma` (middle), `gain` (highlights) e
 - `ghat: true` in a scene shows a bamboo landing behind the bow, with the boat tied to it.
 - `MOONFALL` in `timeline.ts` puts a round moon on the water that a pebble breaks and that heals again: `{ who: 'nuri', at: [-6, 200], r: 30, take: 11, go: 12.6, hit: 13.3, heal: [19.5, 24.3] }`. Give the scenes of the throw `throws: true`. The thrower acts `windup`, then `toss` 0.15 s before `go`. The moon always turns its round face to the camera; keep it out of the subtitle area (y above 1050) and look down at it with 30 to 35 degrees for a close shot. Night only.
 - Sounds for it: `plop` at `hit`, `ripple` under the quiet moment, `ektara` when Bhoba plucks. Stop the music about a second before the pebble hits: the silence makes the moment.
+
+## Shahi mosque: what is known and what is a guess
+Seen in the photos: the long side with gate, door and two windows, the four tall and two small minarets, name board, domes. Size and the six domes: Banglapedia. Guessed: the front side's middle, the back, the opposite side, the roof. The words on the board are only strokes until the person sends the text. `place.modern(false)` hides air conditioners, grey wall and bamboo shade. The coloured plaster and the front hall are later additions, so do not show this building as the one from the 1520s.
