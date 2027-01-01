@@ -1,4 +1,4 @@
-// node tools/run.mjs sheet cast|smiles|lineup|sets|moves|product|<id>    design sheet for approval -> sheet_*.jpg, stills in sheet/
+// node tools/run.mjs sheet cast|smiles|lineup|sets|moves|shahi|map|work|product|<id>    design sheet for approval -> sheet_*.jpg, stills in sheet/
 // node tools/run.mjs sheet faces|poses <id>                all emotions or poses of one character
 // node tools/run.mjs stills 0.5,3.2,8 [scale 0.5]           moments of the film      -> sheet_*.jpg, stills in stills/
 // node tools/run.mjs preview [from] [to]                    small quick draft        -> preview.mp4

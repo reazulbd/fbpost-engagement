@@ -11,6 +11,8 @@ import { MOONFALL as MF } from './timeline';
 import { V, basic, sky, treeline, grass, banana, tree, palm, bush, mud, rep, pot, planks } from './nature';
 import { buildHaat, buildCity } from './outside';
 import { buildShahi } from './shahi';
+import { buildMap } from './map';
+import { buildWork } from './build';
 import { buildHome, buildHut, buildKitchen } from './inside';
 
 /** switches off lamp flames, for daylight */
@@ -85,4 +87,4 @@ const buildBazar = (day = false): Place => { const g = new THREE.Group(); if (da
 
 const buildRoomSet = (): Place => { const r = buildRoom(); r.bin.visible = false; return { ...r, floor: FY + 1.5, tick: () => {} }; };
 /** every place by name; use the name as `set` in timeline.ts */
-export const SETS: Record<'river' | 'yard' | 'bazar' | 'haat' | 'city' | 'home' | 'hut' | 'kitchen' | 'room' | 'shahi', (day: boolean) => Place> = { river: buildRiver, yard: buildYard, bazar: buildBazar, haat: buildHaat, city: buildCity, home: buildHome, hut: buildHut, kitchen: buildKitchen, room: buildRoomSet, shahi: buildShahi };
+export const SETS: Record<'river' | 'yard' | 'bazar' | 'haat' | 'city' | 'home' | 'hut' | 'kitchen' | 'room' | 'shahi' | 'map' | 'work', (day: boolean) => Place> = { river: buildRiver, yard: buildYard, bazar: buildBazar, haat: buildHaat, city: buildCity, home: buildHome, hut: buildHut, kitchen: buildKitchen, room: buildRoomSet, shahi: buildShahi, map: buildMap, work: buildWork };
