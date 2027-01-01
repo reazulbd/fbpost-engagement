@@ -84,6 +84,7 @@ The whole film "Shailkupa Shahi Mosque, part 1" (9:16, 146 s) is in `template/fi
 | `land` | `[t, k]`: 0 to 1 a bright line runs around the given fields | wide view from above, built at a quarter of the size: camera distance 1300 to 2700 |
 | `museum` | none | three pieces of terracotta in a glass case, look `lamp` |
 
+In one scene give every `state` row the same number of values: a row that is shorter than its neighbours gives empty numbers and the picture turns white. Take a still in every stretch between two rows.
 Brick glows orange in the look `golden`; film the brick mosque in `sun`. A running year: `COUNTS` in `timeline.ts`.
 The whole film "part 2" (117 s) is in `template/films/shahi-part2/`, started the same way as part 1.
 Guessed, so tell the person: the shrine, the shape of the pillars and mihrabs, the museum room and its pieces, the fields and their border, the overgrown state, the repair.
