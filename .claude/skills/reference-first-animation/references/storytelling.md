@@ -11,6 +11,15 @@
 
 The first two seconds must already move. End on a face, not on an action. In a product story the product is what makes the turn happen; the reaction sells it, so give the reaction as much time as the product.
 
+## Commentary
+Story films are told by one commentator; the characters do not talk. Dialogue only when the person asks for it.
+- The commentator tells what the picture alone cannot: what somebody thinks, wants or says ("ভবা কাকা হেসে বলেন, ..."). Do not describe what everybody already sees.
+- One or two short sentences per shot, spoken Bangla, about 10 to 12 letters per second. Fill at most two thirds of the film: the biggest moment belongs to the picture and the sound effect, without words.
+- Let the voice start 0.2 to 0.4 s after a cut. The reaction on the face comes before or with the words, never after them.
+- Leave out `speak` and do not run `mouth.py`; `src/mouth.json` stays empty. Mouths stay closed or smile; a gasp or a laugh comes from the face keys. Act clearly, because the body now tells what the dialogue told before.
+- One voice for the whole film: `"who": "narrator"` in `lines.json`. It is Moti's voice until the person chooses another (`voice.py set narrator ...`). Never raise the pitch of it.
+- Subtitles are the commentator's words. Show the text with times and the number of letters first, as it costs their credits.
+
 ## Shot list
 | Time | Words | Picture | Camera | Acting |
 |---|---|---|---|---|
@@ -42,7 +51,7 @@ The first two seconds must already move. End on a face, not on an action. In a p
 
 `walk(f, t, speed, stride, amount)` is called for you by `walk: [to x, to z, start, speed]` in an actor, with `speed` in cm per second: stroll 45, normal 60 to 70, hurry 110 with a longer stride. The character has to move at that speed; the last argument fades the walk out before standing still.
 
-`talk()` moves the mouth from the voice while `speak: [[from, to]]` says it is this character's turn. A narrator is not a character: leave `speak` out then and act the reactions.
+`talk()` moves the mouth from the voice while `speak: [[from, to]]` says it is this character's turn. A commentator is not a character: leave `speak` out then and act the reactions.
 
 ## Following a reference video
 Read the frames from `refs.py`. Note the time of each main pose, not each frame, and set keys there. Copy timing, posing and camera; the look comes from the look reference. Say which movements you simplified.

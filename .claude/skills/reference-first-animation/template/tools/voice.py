@@ -6,6 +6,7 @@ python3 tools/voice.py change <id> <voice_id> "words"  replace a voice that is a
 python3 tools/voice.py make lines.json          every line -> voice/, joined to voice.mp3, times in voice.json
 lines.json: [{"who": "nuri", "say": "...", "at": 1.5}, {"who": "bhoba", "say": "...", "gap": 0.4}]   at = second in the film, or gap = pause after the line before
 Add pitch=3 to try or set for a child's voice: 3 half tones higher, same speed, no extra credits. Between -4 and 6 sounds natural.
+"narrator" is the commentator who tells the story: not a character, no lip sync. Speaks with Moti's voice until the person chooses one with set narrator.
 A line already spoken with the same words and voice is taken from voice/ and costs no credits.
 The key is never in a file: it is a network secret for api.elevenlabs.io (header xi-api-key), or the variable ELEVENLABS_API_KEY."""
 import sys,json,os,hashlib,urllib.request,urllib.error,wave,tempfile,datetime
@@ -20,7 +21,7 @@ def call(path,body=None):
 def cast():return json.load(open('design.json',encoding='utf-8'))['cast']
 def voices():return json.load(open(VF,encoding='utf-8')) if os.path.exists(VF) else {}
 def known(i):
-    if i not in cast():sys.exit(f'no character "{i}": '+', '.join(cast()))
+    if i!='narrator' and i not in cast():sys.exit(f'no character "{i}": '+', '.join(cast()))
 def speak(text,v):
     """v: {voice, model, settings}. Returns the mp3 made for exactly these words"""
     os.makedirs('voice',exist_ok=True);b={'text':text,'model_id':v.get('model','eleven_v3')}
@@ -51,7 +52,9 @@ if __name__=='__main__':
         if c=='set' and old and [old,v[i].get('pitch',0)]!=new:sys.exit(f'{i} already has a locked voice, chosen with: "{v[i].get("said")}". Only when the person asked for another one: voice.py change ...')
         v[i]={**v.get(i,{}),'voice':sys.argv[3],'model':v.get(i,{}).get('model','eleven_v3'),'pitch':PITCH[0] if PITCH else 0,'said':' '.join(sys.argv[4:]),'when':datetime.date.today().isoformat()};json.dump(v,open(VF,'w',encoding='utf-8'),ensure_ascii=False,indent=1);print(i,':',old or 'no voice','->',sys.argv[3])
     elif c=='make' and len(sys.argv)>2:
-        L=json.load(open(sys.argv[2],encoding='utf-8'));v=voices();miss=sorted({l['who'] for l in L}-set(v))
+        L=json.load(open(sys.argv[2],encoding='utf-8'));v=voices()
+        if 'moti' in v:v.setdefault('narrator',v['moti'])
+        miss=sorted({l['who'] for l in L}-set(v))
         if miss:sys.exit('no voice chosen for: '+', '.join(miss))
         t=0.;P=[];T=[]
         for l in L:
@@ -65,5 +68,6 @@ if __name__=='__main__':
             o=os.path.join(q,'v.wav');w=wave.open(o,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((m*32767).astype('<i2').tobytes());w.close();run(['-v','error','-y','-i',o,'-b:a','192k','voice.mp3'])
         json.dump(T,open('voice.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
         for x in T:print(f"{x['from']:6.2f} - {x['to']:6.2f}  {x['who']}: {x['say']}")
-        print("voice.mp3 written. In timeline.ts give each actor speak: [[from, to], ...], then run tools/mouth.py voice.mp3")
+        if all(x['who']=='narrator' for x in T):print('voice.mp3 written. Only the commentator speaks: no speak in timeline.ts, no mouth.py')
+        else:print("voice.mp3 written. In timeline.ts give each actor speak: [[from, to], ...], then run tools/mouth.py voice.mp3")
     else:print(__doc__)
