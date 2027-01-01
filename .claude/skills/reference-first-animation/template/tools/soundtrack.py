@@ -1,7 +1,7 @@
 """python3 tools/soundtrack.py  ->  mix.wav = voice (voice48.wav, optional) + original music + effects, all from cues.json.
 Everything is synthesised here, so there is no licence to clear. Music and effects step back while the voice speaks.
 cues.json: {"end": 15, "mood": "day" | "night",
-  "music": [["light", from, to], ["groove", from, to], ["full", from, to], ["final", at]],   light = marimba, groove = drums and bass, full = with melody
+  "music": [["light", from, to], ["groove", from, to], ["full", from, to], ["final", at], ["mystery", from, to]],   light = marimba, groove = drums and bass, full = with melody
   "music_level": 1.8,   optional: louder or softer music, 1 = normal
   "fx": [["name", seconds, volume, left-right -1..1, arguments...]]}   names: see FX below"""
 import json,os,wave,numpy as np
@@ -89,7 +89,27 @@ def ektara(n=50,d=1.6): # one plucked gut string on a gourd
     return filt(y/np.abs(y).max(),[70,3200],'band')*np.minimum(1,(d-T(d))*6)*1.4
 def ripple(d=2.5): # water lapping at the boat
     x=T(d);return filt(nz(d),[350,1500],'band')*(.35+.65*np.sin(np.pi*x*1.1+.4)**2)*np.sin(np.pi*x/d)*.5
-FX=dict(plop=plop,ektara=ektara,ripple=ripple,whoosh=whoosh,boom=boom,pop=popx,pops=chirp,ding=ding,click=click,zap=zapx,riser=riser,thud=stone,servo=servo,buzz=buzz,hiss=hiss,hum=hum,motor=motor,crackle=crackle)
+def drone2(root=38,d=8): return drone(root,d) # a dark held chord under a mystery
+def dhenki(): # rice pounder: the beam creaks, the pestle drops into the hole
+    x=T(.75);c=filt(saw(1,.75)*0+np.sin(2*np.pi*np.cumsum(330+90*np.sin(2*np.pi*3*x))/SR)*(.5+.5*np.sign(np.sin(2*np.pi*34*x))),[300,1800],'band')*np.exp(-((x-.1)/.09)**2)*.12
+    k=(np.sin(2*np.pi*(74*x+2.2*(1-np.exp(-30*x))))*np.exp(-11*x)+.9*filt(nz(.75),1500)*np.exp(-34*x)+.35*np.sin(2*np.pi*310*x)*np.exp(-40*x));return np.pad(k,(int(.0*SR),0))[:len(x)]*1.5+c[::-1]*.6
+def crickets(d=6): # night insects
+    x=T(d);o=np.zeros(len(x))
+    for f,r,p in((4100,2.1,0),(4650,1.6,.4),(3700,1.15,.8)):o+=np.sin(2*np.pi*f*x)*np.clip(np.sin(2*np.pi*(r*x+p)),0,1)**3*(.5+.5*np.sin(2*np.pi*31*x))*.16
+    return o*np.minimum(1,x*2)*np.minimum(1,(d-x)*2)
+def birds(d=6):
+    o=np.zeros(int(d*SR)+SR)
+    for i in range(int(d*1.5)):
+        q=rng.uniform(.09,.2);x=T(q);f0=rng.uniform(2200,3600);y=np.sin(2*np.pi*np.cumsum(f0+rng.uniform(-900,900)*np.sin(np.pi*x/q*rng.choice([1,2])))/SR)*np.sin(np.pi*x/q)**2*rng.uniform(.06,.2);k=int(rng.uniform(0,d)*SR)
+        for j in range(rng.integers(1,4)):
+            n=k+int(j*(q+.05)*SR);o[n:n+len(y)]+=y[:max(0,len(o)-n)]
+    return o
+def bricks(d=3,rate=7): # many bricks laid one after another
+    o=np.zeros(int((d+.3)*SR))
+    for i in range(int(d*rate)):
+        x=T(.09);y=(filt(nz(.09),[600,3800],'band')*np.exp(-x*70)+.4*np.sin(2*np.pi*rng.uniform(420,760)*x)*np.exp(-x*60))*rng.uniform(.35,1);k=int((i+rng.uniform(0,.7))/rate*SR);o[k:k+len(y)]+=y
+    return o*np.linspace(.7,1,len(o))
+FX=dict(dhenki=dhenki,crickets=crickets,birds=birds,bricks=bricks,drone=drone2,plop=plop,ektara=ektara,ripple=ripple,whoosh=whoosh,boom=boom,pop=popx,pops=chirp,ding=ding,click=click,zap=zapx,riser=riser,thud=stone,servo=servo,buzz=buzz,hiss=hiss,hum=hum,motor=motor,crackle=crackle)
 for kind,*a in Q.get('music',[]):
     k0=round(a[0]/B);k1=round(min(a[1],END)/B) if len(a)>1 else 0
     if kind=='light':
@@ -98,6 +118,13 @@ for kind,*a in Q.get('music',[]):
             for j,h in enumerate((0,2,1,2)):
                 if (k*4+j)%3!=2: put(mar(ch[h]),t+j*B/4,.2,.35*(-1)**j)
             if k%4==0: put(bass(PR[(k//4)%4][0],.9),t,.4)
+    elif kind=='mystery': # held dark chords, a few far bell notes, a slow heartbeat
+        t=a[0];i=0
+        while t<min(a[1],END)-1:
+            d=min(8.6,min(a[1],END)-t+.4);put(drone(PR[i%4][0],d),t,.5);ch=PR[i%4][1]
+            for j,h in enumerate((0,2,1)): put(mar(ch[h]+(12 if j==1 else 0),1.8),t+.5+j*2.5,.3,.4*(-1)**j)
+            for j in range(int((d-.5)//2)): put(tom(52,.7),t+j*2,.3);put(tom(48,.6),t+j*2+.28,.18)
+            t+=8;i+=1
     elif kind in('groove','full'): play(k0,k1,lead=kind=='full')
     elif kind=='final':
         x=T(2);root,ch=PR[0];put(sum(filt(saw(m(n),2,(-.006,0,.006)),3600) for n in[root-12,root]+ch+[ch[0]+12])/6*np.exp(-x*1.9),k0*B,.9);put(K,k0*B,1.)

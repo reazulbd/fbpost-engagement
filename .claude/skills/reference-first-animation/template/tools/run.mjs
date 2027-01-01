@@ -6,7 +6,8 @@
 // Finds a browser and graphics mode by itself. Override with BROWSER=/path/to/chrome, GL=angle|swangle, SS=1.5
 import { bundle } from '@remotion/bundler'; import { selectComposition, renderStill, renderMedia, openBrowser } from '@remotion/renderer';
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { spawnSync } from 'child_process';
-// RANGE=0-329 OUT=part0.mp4 with `render` makes one stretch of frames; join the parts with ffmpeg concat
+// RANGE=0-329 OUT=part0.mp4 with `render` makes one stretch of frames; join the parts with ffmpeg concat. Without a graphics card
+// one browser draws on one core: three of these at once with WORKERS=1 are much faster than one with three workers
 const [mode, a, b] = process.argv.slice(2), linux = process.platform === 'linux', gpu = !linux || fs.existsSync('/dev/dri');
 const found = [process.env.BROWSER, linux && '/opt/pw-browsers/chromium', linux && '/usr/bin/google-chrome', linux && '/usr/bin/chromium'].find((f) => f && fs.existsSync(f));
 const chromiumOptions = { gl: process.env.GL || (gpu ? 'angle' : 'swangle') }, base = { chromiumOptions, timeoutInMilliseconds: 600000, logLevel: 'error', ...(found ? { browserExecutable: found, chromeMode: 'chrome-for-testing' } : {}) };
@@ -14,7 +15,7 @@ const format = process.env.FORMAT || (mode === 'sheet' ? (a === 'lineup' ? '16:9
 const inputProps = { ...(format ? { format } : {}), ...(mode === 'sheet' ? { part: a || 'cast', who: b } : {}), ss: Number(process.env.SS || (mode === 'preview' ? 0.5 : gpu ? 1.5 : 1)) }, py = process.env.PYTHON || 'python3';
 if (!['sheet', 'stills', 'preview', 'render'].includes(mode)) { console.log('use: sheet | stills | preview | render'); process.exit(1); }
 console.log(`${mode}: ${gpu ? 'graphics card' : 'no graphics card, this is slow'}, browser ${found || 'from Remotion'}`);
-const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') }), workers = gpu ? Math.max(2, Math.floor(os.cpus().length / 2)) : Math.max(1, Math.min(3, os.cpus().length - 1)), start = Date.now();
+const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') }), workers = process.env.WORKERS ? +process.env.WORKERS : gpu ? Math.max(2, Math.floor(os.cpus().length / 2)) : Math.max(1, Math.min(3, os.cpus().length - 1)), start = Date.now();
 if (mode === 'sheet' || mode === 'stills') { const puppeteerInstance = await openBrowser('chrome', base), id = mode === 'sheet' ? 'Sheet' : 'Film', c = await selectComposition({ ...base, serveUrl, id, inputProps, puppeteerInstance }), out = mode; fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
   const n = c.durationInFrames;
   const frames = mode === 'sheet' ? Array.from({ length: n }, (_, i) => i) : a.split(',').map((t) => Math.min(n - 1, Math.round(+t * c.fps))); let i = 0; if (process.env.ONLY) { const k = process.env.ONLY.split(',').map(Number); frames.splice(0, frames.length, ...k); }

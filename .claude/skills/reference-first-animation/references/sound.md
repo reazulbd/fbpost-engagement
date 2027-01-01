@@ -13,7 +13,7 @@
  "fx": [["whoosh", 7.1, 0.6], ["ding", 16.0, 0.3], ["motor", 12.5, 1.0, 0, 4.3]]}
 ```
 - `end` must equal `END` in `src/timeline.ts`, and be longer than the voice.
-- `mood`: `day` is major and light, `night` is minor.
+- `mood`: `day` is major and light, `night` is minor. Music part `mystery` (held dark chords, far bells, a slow heartbeat) is for legends and secrets: `["mystery", 0, 68]`. Leave it out a few seconds before the sound that changes everything.
 - Music parts: `light` (marimba, for the problem), `groove` (drums and bass, under speech), `full` (with melody, for moments with little speech and the ending), `final` (one closing chord). The beat is every 0.5 s, so parts start on whole or half seconds. Leave a short gap before the product lands; the landing feels bigger.
 - Effects: `["name", second, volume, left-right, extra...]`
 
@@ -30,6 +30,9 @@
 | `riser` | build-up before a reveal | length |
 | `motor`, `servo` | machines, things turning | length, pitch |
 | `crackle` | cutting, trimming, many tiny hits | length, hits per second |
+| `bricks` | bricks laid one after another | length, hits per second |
+| `dhenki` | one knock of the rice pounder | |
+| `crickets`, `birds` | night insects, morning | length |
 | `zap`, `hum`, `buzz`, `hiss` | electricity, mains, insects, spray | length (not `zap`) |
 
 An effect belongs to something visible, on its exact frame: a landing at 0.42 s after the fall starts needs the thud there. Fewer than two per second.
