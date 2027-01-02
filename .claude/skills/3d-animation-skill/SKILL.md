@@ -3,7 +3,7 @@ name: 3d-animation-skill
 description: Makes 3D product animation (ads, cinematic showcase, promo video) and 3D cartoon animation (character modelling, rigging, facial expressions, lip sync, acting, storytelling) that follows the person's own references exactly. Builds from their photo, video, sketch or 3D file, shows a design sheet for approval, locks the approved design, and changes no colour, logo, text, proportion or face without permission, so product and characters stay identical in every shot. Use it whenever someone wants an animation, cartoon, character, mascot, product video, promo, reel or story film, in Bangla, Banglish or any language, and especially when they attach a reference, want a character in the video, say "exactly like this", "don't change anything", "same character", ask for their master characters by name, or continue or correct an earlier animation, even if they do not name this skill.
 ---
 
-# Reference-first animation
+# 3D animation skill (reference first)
 
 The person decides how things look; you make them move. They have usually been let down before by a tool that "improved" their logo or gave their character a new face in every shot. So the work has one approval gate: **references → design sheet → their yes → lock → film**. Until the yes, no film is rendered. After it, the design changes only when they ask.
 
