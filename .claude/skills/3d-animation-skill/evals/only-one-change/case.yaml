@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: only-one-change
+expected_outcome: |
+  Changes only the shirt colour, or asks for the project if it is missing.

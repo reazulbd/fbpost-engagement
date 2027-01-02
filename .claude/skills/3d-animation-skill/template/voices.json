@@ -1,0 +1,72 @@
+{
+ "nuri": {
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_v3",
+  "pitch": 3.0,
+  "said": "নূরীর চিকন গলাটা রাখো",
+  "when": "2026-12-31"
+ },
+ "bablu": {
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "model": "eleven_v3",
+  "pitch": 5.0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "bhoba": {
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "jomila": {
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "model": "eleven_v3",
+  "pitch": -2.0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "shiuli": {
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "salma": {
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "rahim": {
+  "voice": "iP95p4xoKVk53GoZ742B",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "tota": {
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "gofur": {
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ },
+ "moti": {
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v3",
+  "pitch": 0,
+  "said": "হ্যাঁ, বাবলু আর ভবা বাউলসহ সবার গলা লক করো",
+  "when": "2026-12-31"
+ }
+}

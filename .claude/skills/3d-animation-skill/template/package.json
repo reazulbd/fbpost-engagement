@@ -1,0 +1,18 @@
+{
+  "name": "3d-animation-skill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit -p .",
+    "sheet": "node tools/run.mjs sheet",
+    "stills": "node tools/run.mjs stills",
+    "preview": "node tools/run.mjs preview",
+    "lock": "python3 tools/lock.py",
+    "render": "python3 tools/lock.py check && node tools/run.mjs render"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550", "@remotion/renderer": "4.0.550", "remotion": "4.0.550",
+    "react": "^19.0.0", "react-dom": "^19.0.0", "three": "0.170.0"
+  },
+  "devDependencies": { "@types/react": "^19.0.0", "@types/three": "0.170.0", "typescript": "^5.6.0" }
+}
