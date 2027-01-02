@@ -41,6 +41,11 @@ export const scale = () => { const g = G(), c = M('#8f9296', 0.35, 0.9); mk(new 
 export const kettle = (color = '#aeb4b8') => { const g = G(), m = M(color, 0.3, 0.9); mk(lathe([[0, 0], [14, 0], [17, 4], [16, 13], [10, 20], [9, 21], [9.4, 22], [3, 25], [2, 27], [2.6, 29], [0, 30]], 50), m, g); tube([[14, 8, 0], [22, 12, 0], [25, 20, 0], [29, 23, 0]], 2, m, g); tube([[-9, 20, 0], [-10, 33, 0], [0, 39, 0], [10, 33, 0], [9, 20, 0]], 1, M('#2a2220', 0.6), g); return g; };
 export const stool = (h = 30) => { const g = G(), w = M('#ffffff', 0.7, 0, { map: rep(planks([150, 98, 58]), 0.6) }); mk(ext(rr(34, 26, 3), 4, 1).rotateX(-Math.PI / 2), w, g, 0, h - 4, 0); for (const x of [-1, 1]) for (const z of [-1, 1]) { const l = mk(new THREE.CylinderGeometry(1.8, 1.6, h - 3, 10), w, g, x * 13, (h - 3) / 2, z * 9); l.rotation.z = x * 0.08; } blob(g, 0, 0.5, 0, 56, 46, 0.55); return g; };
 
+/** low wooden seat, 11 cm */
+export const piri = () => { const g = G(), w = M('#ffffff', 0.7, 0, { map: rep(planks([164, 108, 62]), 0.5) }); mk(ext(rr(44, 30, 4), 3.4, 1).rotateX(-Math.PI / 2), w, g, 0, 7.4, 0); for (const x of [-15, 15]) mk(new THREE.BoxGeometry(4, 7.4, 26), w, g, x, 3.7, 0); return g; };
+/** woven reed mat, 120 x 190, 1 cm */
+export const mat = () => { const t = px(512, 512, (x, y) => { const a = Math.floor(x / 8), b = Math.floor(y / 8), e = Math.min(x, 511 - x) < 34, k = ((a + b) % 2 ? 1 : 0.84) * (0.9 + 0.2 * hash(a * 3 + b * 7)); return e && b % 4 < 2 ? [168 * k, 58 * k, 44 * k] : [214 * k, 178 * k, 112 * k]; }), g = G(); mk(new THREE.BoxGeometry(120, 1, 190), M('#ffffff', 0.9, 0, { map: t }), g, 0, 0.5, 0); return g; };
+
 // ---- furniture
 export const woodM = (c: number[] = [132, 78, 44], a = 0.7, b = 0.5) => { const t = px(512, 512, (x, y) => { const w = fbm(x / 170 + 4, y / 18) * 7 + y / 30, f = w - Math.floor(w), k = 0.76 + 0.3 * f + 0.1 * hash(Math.floor(y / 1.5) + Math.floor(x / 60) * 9); return [c[0] * k, c[1] * k, c[2] * k]; }); return M('#ffffff', 0.42, 0, { map: rep(t, a, b), clearcoat: 0.45, clearcoatRoughness: 0.3 }); };
 /** embroidered quilt pattern: rows of small stitches, flowers and a border */

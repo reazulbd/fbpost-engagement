@@ -51,6 +51,21 @@ Story films are told by one commentator; the characters do not talk. Dialogue on
 
 `walk(f, t, speed, stride, amount)` is called for you by `walk: [to x, to z, start, speed]` in an actor, with `speed` in cm per second: stroll 45, normal 60 to 70, hurry 110 with a longer stride. The character has to move at that speed; the last argument fades the walk out before standing still.
 
+## Sitting down, lying down, getting up
+```ts
+furniture: [['chair', 0, 0, 0], ['piri', 92, 6, -20], ['mat', -30, 20, 90]],   // kind, x, z, turn
+act: [{ t: 3, pose: 'sit', more: { chair: 0, seatH: 54 } },                                        // edge of the bed
+      { t: 6, pose: 'sitFloor', more: { seatH: 54 }, d: 1.5, to: [-222, -79, 0] },                 // legs up, to the middle of it
+      { t: 7.6, pose: 'lieBack', face: 'sleepy', more: { seatH: 54, pillow: 11 } }, { t: 9.4, face: 'asleep' },
+      { t: 10.3, pose: 'lieSide', face: 'asleep', more: { seatH: 54, pillow: 11 } }]
+```
+- Seat heights: chair 47, `piri` 11, mat 1, bed of `hut` and `home` 54 with pillow 11. Chair: stand the actor 33 cm in front of its middle, looking away from its back.
+- The move takes 1.2 s to sit and 1.7 s to lie by itself; leave that much room before the next key. Never cut it short with a small `d`: it looks like falling.
+- To a bed always in steps: `sit` on the edge, `sitFloor` with `to` the middle, `lieBack`, `lieSide`. Getting up is the same backwards, ending with `sit` with `to` the edge, then `stand`. `to: [x, z, turn]` moves the actor during that key.
+- The head lies towards the actor's back, so turn the actor with the back to the pillow.
+- **Shoes come off before lying** and stand on the floor where the feet were; they are back on when the feet are down again. A scene that starts with somebody in bed needs `shoes: [x, z, turn]` for the pair, `shoes: false` shows none. On a mat give `shoes` too, beside it.
+- Film somebody in bed from the foot end or the side, 9 to 15 degrees high; lower and the mattress hides them, higher and the roof comes into the picture.
+
 `talk()` moves the mouth from the voice while `speak: [[from, to]]` says it is this character's turn. A commentator is not a character: leave `speak` out then and act the reactions.
 
 ## Following a reference video

@@ -420,7 +420,7 @@
   "cast.salma.wear.feet": "shoes",
   "cast.salma.wear.feetColor": "#5a3a2a",
   "cast.salma.extras[]": "[{\"kind\": \"hijab\", \"color\": \"#3c6e8a\"}, {\"kind\": \"stethoscope\"}]",
-  "file src/character.ts": "daae9ac8d7741980",
+  "file src/character.ts": "001760ac90f724e6",
   "file src/head.ts": "be2bc50fca10d6b0",
   "file src/hair.ts": "5a73f1fcce7c5a3e",
   "file src/cloth.ts": "76841f7afaf9614e",
@@ -434,6 +434,10 @@
   {
    "when": "2026-12-31T08:10",
    "said": "হ্যা, এগুলোই মাস্টার চরিত্র হিসেবে লক করো"
+  },
+  {
+   "when": "2027-01-02T05:29",
+   "said": "হ্যাঁ, রহিমের হাতটা নামিয়ে স্কিলে লক করে দাও, AR JUTA KHULE SUYE PORBE SOBAI (sitting and lying poses; shoes off before lying)"
   }
  ]
 }

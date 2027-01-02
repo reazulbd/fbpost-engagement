@@ -49,11 +49,19 @@ Each is a block in `cast`; put them in `actors` of a scene with their own `act` 
 ## The rig
 `character.pose(pose)` sets everything. Fields (degrees and cm):
 - `armL`, `armR`: `[forward, sideways, twist, elbow, wrist, fist 0-1]`. `L` is the character's own left, so it is on the right of the picture.
-- `footL`, `footR`: `[forward, up, outward, toe down]`. The feet stay where you put them and the knees follow. Crouch with a negative `bodyY`; sit with `bodyY` down and the feet forward.
+- `footL`, `footR`: `[forward, up, outward, toe down]`. The feet stay where you put them and the knees follow. Crouch with a negative `bodyY`. Sitting and lying have their own poses, see below.
 - `lean`, `twist`, `sway` for the back, `stretch` for squash and stretch, `headPitch` (positive looks down), `headYaw`, `headTilt`.
 - Face: `smile` -1 to 1, `open`, `wide` -1 round to 1 wide, `brow` up, `browTilt` + angry / - sad, `lidL`, `lidR` 1 = closed, `squint`, `gazeX`, `gazeY`.
 
 The rule for a new pose: arms never mirror each other exactly, weight sits on one leg, the pose still reads as a black shape. The hand must be seen beside the body, not in front of it.
+
+## Sitting and lying
+Ready poses for every master: `sit`, `sitTalk` (chair, bench, edge of a bed), `sitCross` (cross-legged), `sitFloor` (legs out in front), `squat` (low seat, knees up), `lieBack`, `lieSide`, with the face `asleep`. Look at them with `npm run sheet resting <id>`. How to use them in a scene: `storytelling.md`.
+- `seat` 0-1 puts the hips on the height `seatH` (cm); `chair: 1` takes the seat height from the person's own legs, `chair: 0` takes `seatH`. `hang: 1` = feet down to the floor.
+- `legL`, `legR`: `[forward, up, outward (in leg lengths), knee outward, foot outward, foot on its side, toe down]`. `rest: [L, R]` lays a hand on the own knee, whatever the arm length.
+- `lay: [0-1, roll]`: 0 on the back, 90 on the own left side. The head points to the character's back (-z) and comes to rest on `pillow` (cm) by itself. `breath` moves the chest.
+- `empty: 1` puts away what the hands hold, and a wide hat when lying. `barefoot: 1` takes the shoes off. The lying poses do both, as the owner of the masters asked: everybody takes the shoes off before lying down.
+- A frock, kameez or coat does not cover the legs with the knees up: no `squat` for `nuri`, `shiuli`, `salma`, and no `sitFloor` for `nuri`. Use `sitCross`, on a low seat with `seatH: 11`.
 
 ## When it looks wrong
 - **Not the same person as the drawing**: compare eye spacing and forehead height first.

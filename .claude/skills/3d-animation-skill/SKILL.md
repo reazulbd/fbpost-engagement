@@ -70,7 +70,7 @@ Logos and labels: use the person's image file as a texture. Never redraw, retype
 ```bash
 npm run sheet cast           # everybody: whole figure and face
 npm run sheet rahim          # one person from four sides
-npm run sheet faces rahim    # all emotions;  poses rahim = all poses
+npm run sheet faces rahim    # all emotions;  poses rahim = all poses;  resting rahim = sitting and lying
 npm run sheet lineup         # everybody side by side with names;  sets = all places by day and evening;  moves = all camera moves;  product
 python3 tools/compare.py ref_front.jpg sheet/000000.jpeg --at shirt:412,300:270,430
 ```
